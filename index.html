@@ -200,6 +200,60 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pill.diff-medium { background: var(--gold-soft); color: var(--gold); }
 .pill.diff-hard { background: var(--bad-soft); color: var(--bad); }
 @keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+
+/* class pulse */
+.pulse { margin-bottom: 18px; position: relative; overflow: hidden; }
+.pulse::before { content: ""; position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--gold-soft), transparent 70%); pointer-events: none; }
+.pulse .panel-h { flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.pulse .panel-h h3 { display: flex; align-items: center; gap: 8px; }
+.pulse .panel-h h3 svg { color: var(--gold); }
+.pulse-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pchip { font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; min-height: 34px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.pchip:hover { border-color: var(--gold); color: var(--fg); }
+.pchip.on { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.pulse-body { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 22px; align-items: center; position: relative; }
+@media (max-width: 760px) { .pulse-body { grid-template-columns: 1fr; } }
+.pulse-gauge { position: relative; display: flex; flex-direction: column; align-items: center; }
+.pulse-gauge svg { width: 180px; height: 180px; }
+.pg-bg { fill: none; stroke: var(--surface-2); stroke-width: 11; }
+.pg-arc { fill: none; stroke-width: 11; stroke-linecap: round; stroke-dashoffset: var(--o); animation: pgDraw 1.3s cubic-bezier(.2,.8,.2,1) both; }
+.pg-arc.good { stroke: var(--good); color: rgba(63,178,127,.45); } .pg-arc.warn { stroke: var(--warn); color: rgba(227,154,59,.45); } .pg-arc.bad { stroke: var(--bad); color: rgba(224,86,79,.45); }
+@keyframes pgDraw { from { stroke-dashoffset: var(--c); } }
+.pg-th { stroke: var(--gold-2); stroke-width: 3; stroke-linecap: round; }
+.pg-c { position: absolute; top: 0; height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pg-c b { font-family: var(--f-display); font-size: 44px; line-height: 1; }
+.pg-c span { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.pg-delta { margin-top: 8px; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 4px 10px; }
+.pg-delta.up { color: var(--good); background: var(--good-soft); } .pg-delta.down { color: var(--bad); background: var(--bad-soft); }
+.pg-note { text-align: center; color: var(--fg-2); margin: 8px 0 0; max-width: 200px; }
+.pulse-map { min-width: 0; overflow-x: auto; padding: 4px; }
+.hm { padding-bottom: 50px; }
+.hm { display: grid; grid-template-columns: minmax(130px, 200px) repeat(var(--cols), minmax(44px, 72px)); gap: 6px; align-items: center; min-width: max-content; }
+.hm-h { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; } .hm-h.re { color: var(--gold-2); }
+.hm-n { display: flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; font-size: 13.5px; font-weight: 600; min-width: 0; border-radius: 8px; padding: 2px 4px; }
+.hm-n span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-n:hover { background: var(--surface-2); }
+.hm-n .av { width: 26px; height: 26px; font-size: 10.5px; flex: none; }
+.hm-c { position: relative; height: 34px; border-radius: 8px; display: block; animation: hmIn .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 18ms); transition: transform .15s, box-shadow .15s; color: #fff; text-decoration: none; display: grid; place-items: center; }
+.hm-c .v { font-size: 11.5px; font-weight: 700; opacity: .92; }
+.hm-c.good { background: rgba(63,178,127,var(--a)); } .hm-c.warn { background: rgba(227,154,59,var(--a)); } .hm-c.bad { background: rgba(224,86,79,var(--a)); }
+.hm-c.none { background: repeating-linear-gradient(45deg, var(--surface-2) 0 4px, transparent 4px 8px); border: 1px dashed var(--line); animation: none; }
+.hm-c:not(.none):hover, .hm-c:focus-visible { transform: scale(1.12); box-shadow: 0 0 0 2px var(--gold-2); z-index: 3; outline: none; }
+@keyframes hmIn { from { opacity: 0; transform: scale(.4); } }
+.hm-c .tip { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(-4px); z-index: 5; background: var(--bg); border: 1px solid var(--line-2); color: var(--fg); border-radius: 10px; padding: 7px 10px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; box-shadow: var(--shadow); }
+.hm-c .tip b { display: block; font-size: 12.5px; }
+.hm-c:hover .tip, .hm-c:focus-visible .tip { opacity: 1; transform: translateX(-50%) translateY(0); }
+.hm-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: -38px; align-items: center; }
+.hm-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-inline-end: 6px; vertical-align: -1px; }
+.hm-leg i.good { background: var(--good); } .hm-leg i.warn { background: var(--warn); } .hm-leg i.bad { background: var(--bad); }
+.hm-hint { margin-inline-start: auto; }
+@media (max-width: 520px) { .hm { grid-template-columns: minmax(96px, 120px) repeat(var(--cols), minmax(40px, 56px)); } .hm-n .av { display: none; } .hm-n { font-size: 12.5px; } }
+.pulse-focus { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.pulse-focus h4 { margin: 0 0 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-2); }
+.pf-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.pf { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--fg); text-decoration: none; transition: border-color .2s, transform .2s; }
+.pf:hover { border-color: var(--bad); transform: translateY(-2px); }
+.pf div { flex: 1; min-width: 0; display: flex; flex-direction: column; } .pf b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .code-chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: .86rem; letter-spacing: .04em; padding: 4px 10px; border-radius: 8px; background: var(--gold-soft); color: var(--gold); border: 1px dashed color-mix(in srgb, var(--gold) 45%, transparent); cursor: pointer; direction: ltr; white-space: nowrap; }
 .code-chip .ic { width: 14px; height: 14px; opacity: .7; }
@@ -940,7 +994,7 @@ I18N.az = {
   "tnav.dash": "İcmal", "tnav.students": "Şagirdlər və ID-lər", "tnav.quizzes": "Test bankı", "tnav.lessons": "Online dərslər", "tnav.exams": "İmtahanlar", "tnav.profile": "Profil",
   "dash.hello": "Salam, {name}", "dash.lead": "Bu gün sinifinizdə nə baş verir — bir baxışda.", "dash.backToLive": "Canlı otağa qayıt",
   "dash.kStudents": "Şagirdlər", "dash.kGroups": "{n} qrup", "dash.kLessons": "Keçirilmiş dərslər", "dash.kScheduled": "{n} planlaşdırılıb",
-  "dash.kUnderstanding": "Orta anlama", "dash.kUnderstandingSub": "Hədəf: {n}%", "dash.kMli": "Sübut olunmuş düzəlişlər",
+  "pulse.title": "Sinfin nəbzi", "pulse.lead": "Son dərslərdə hər şagirdin ölçmə və yenidən ölçmə (↻) nəticəsi. Xanaya toxun, dərsə keç.", "pulse.all": "Bütün qruplar", "pulse.avg": "Son ölçmə", "pulse.delta": "əvvəlki ölçmədən", "pulse.below": "{n} şagird hədəfdən aşağıdır", "pulse.allGood": "Bütün şagirdlər hədəfdədir", "pulse.hint": "Sütunlar: son dərslər", "pulse.focus": "Diqqət tələb edənlər", "pulse.emptyTitle": "Hələ nəbz yoxdur", "pulse.emptyText": "İlk dərsi keçirəndə burada hər şagirdin nəticəsi görünəcək.", "dash.kUnderstanding": "Orta anlama", "dash.kUnderstandingSub": "Hədəf: {n}%", "dash.kMli": "Sübut olunmuş düzəlişlər",
   "dash.recent": "Son dərslər", "dash.noRecentTitle": "Hələ test keçirilməyib", "dash.noRecentText": "Dərsi başladın — nəticələr burada görünəcək.",
   "dash.start": "Başlamaq üçün 5 addım", "dash.step1": "Qrup yaradın", "dash.step2": "Şagirdləri yazın — ID-lər avtomatik verilir", "dash.step3": "İlk testi hazırlayın", "dash.step4": "Online dərs planlaşdırın", "dash.step5": "Dərsi başladın",
   "dash.next": "Növbəti dərs", "dash.noNext": "Planlaşdırılmış dərs yoxdur.",
@@ -1157,7 +1211,7 @@ I18N.en = {
   "tnav.dash": "Overview", "tnav.students": "Students & IDs", "tnav.quizzes": "Quiz bank", "tnav.lessons": "Online lessons", "tnav.exams": "Exams", "tnav.profile": "Profile",
   "dash.hello": "Hello, {name}", "dash.lead": "What is happening in your classes today, at a glance.", "dash.backToLive": "Back to the live room",
   "dash.kStudents": "Students", "dash.kGroups": "{n} groups", "dash.kLessons": "Lessons held", "dash.kScheduled": "{n} scheduled",
-  "dash.kUnderstanding": "Average understanding", "dash.kUnderstandingSub": "Target: {n}%", "dash.kMli": "Proven fixes",
+  "pulse.title": "Class pulse", "pulse.lead": "Each student's check and re-check (↻) results in recent lessons. Tap a cell to open the lesson.", "pulse.all": "All groups", "pulse.avg": "Latest check", "pulse.delta": "vs previous check", "pulse.below": "Below target: {n}", "pulse.allGood": "Every student is on target", "pulse.hint": "Columns: recent lessons", "pulse.focus": "Needs attention", "pulse.emptyTitle": "No pulse yet", "pulse.emptyText": "Run your first lesson and each student's result will appear here.", "dash.kUnderstanding": "Average understanding", "dash.kUnderstandingSub": "Target: {n}%", "dash.kMli": "Proven fixes",
   "dash.recent": "Recent lessons", "dash.noRecentTitle": "No quizzes run yet", "dash.noRecentText": "Start a lesson and the results will appear here.",
   "dash.start": "5 steps to get started", "dash.step1": "Create a group", "dash.step2": "Add students — IDs are issued automatically", "dash.step3": "Prepare your first quiz", "dash.step4": "Schedule an online lesson", "dash.step5": "Start the lesson",
   "dash.next": "Next lesson", "dash.noNext": "No lessons scheduled.",
@@ -1375,7 +1429,7 @@ I18N.tr = {
   "tnav.dash": "Genel bakış", "tnav.students": "Öğrenciler ve ID'ler", "tnav.quizzes": "Test bankası", "tnav.lessons": "Çevrim içi dersler", "tnav.exams": "Sınavlar", "tnav.profile": "Profil",
   "dash.hello": "Merhaba, {name}", "dash.lead": "Bugün sınıflarınızda neler oluyor — tek bakışta.", "dash.backToLive": "Canlı odaya dön",
   "dash.kStudents": "Öğrenciler", "dash.kGroups": "{n} grup", "dash.kLessons": "Yapılan dersler", "dash.kScheduled": "{n} planlandı",
-  "dash.kUnderstanding": "Ortalama anlama", "dash.kUnderstandingSub": "Hedef: %{n}", "dash.kMli": "Kanıtlanmış düzeltmeler",
+  "pulse.title": "Sınıfın nabzı", "pulse.lead": "Son derslerde her öğrencinin ölçüm ve yeniden ölçüm (↻) sonuçları. Dersi açmak için bir hücreye dokun.", "pulse.all": "Tüm gruplar", "pulse.avg": "Son ölçüm", "pulse.delta": "önceki ölçüme göre", "pulse.below": "{n} öğrenci hedefin altında", "pulse.allGood": "Tüm öğrenciler hedefte", "pulse.hint": "Sütunlar: son dersler", "pulse.focus": "Dikkat gerektirenler", "pulse.emptyTitle": "Henüz nabız yok", "pulse.emptyText": "İlk dersini yaptığında her öğrencinin sonucu burada görünecek.", "dash.kUnderstanding": "Ortalama anlama", "dash.kUnderstandingSub": "Hedef: %{n}", "dash.kMli": "Kanıtlanmış düzeltmeler",
   "dash.recent": "Son dersler", "dash.noRecentTitle": "Henüz test yapılmadı", "dash.noRecentText": "Dersi başlatın — sonuçlar burada görünecek.",
   "dash.start": "Başlamak için 5 adım", "dash.step1": "Grup oluşturun", "dash.step2": "Öğrencileri ekleyin — ID'ler otomatik verilir", "dash.step3": "İlk testi hazırlayın", "dash.step4": "Çevrim içi ders planlayın", "dash.step5": "Dersi başlatın",
   "dash.next": "Sonraki ders", "dash.noNext": "Planlanmış ders yok.",
@@ -1593,7 +1647,7 @@ I18N.ru = {
   "tnav.dash": "Обзор", "tnav.students": "Ученики и ID", "tnav.quizzes": "Банк тестов", "tnav.lessons": "Онлайн-уроки", "tnav.exams": "Экзамены", "tnav.profile": "Профиль",
   "dash.hello": "Здравствуйте, {name}", "dash.lead": "Что происходит в ваших группах сегодня — с одного взгляда.", "dash.backToLive": "Вернуться в живую комнату",
   "dash.kStudents": "Ученики", "dash.kGroups": "групп: {n}", "dash.kLessons": "Проведено уроков", "dash.kScheduled": "запланировано: {n}",
-  "dash.kUnderstanding": "Среднее понимание", "dash.kUnderstandingSub": "Цель: {n}%", "dash.kMli": "Доказанные исправления",
+  "pulse.title": "Пульс класса", "pulse.lead": "Результаты проверки и повторной проверки (↻) каждого ученика на последних уроках. Нажмите на ячейку, чтобы открыть урок.", "pulse.all": "Все группы", "pulse.avg": "Последняя проверка", "pulse.delta": "к прошлой проверке", "pulse.below": "Ниже цели: {n}", "pulse.allGood": "Все ученики на уровне цели", "pulse.hint": "Столбцы: последние уроки", "pulse.focus": "Требуют внимания", "pulse.emptyTitle": "Пульса пока нет", "pulse.emptyText": "Проведите первый урок, и здесь появятся результаты учеников.", "dash.kUnderstanding": "Среднее понимание", "dash.kUnderstandingSub": "Цель: {n}%", "dash.kMli": "Доказанные исправления",
   "dash.recent": "Последние уроки", "dash.noRecentTitle": "Тестов пока не было", "dash.noRecentText": "Начните урок — результаты появятся здесь.",
   "dash.start": "5 шагов для старта", "dash.step1": "Создайте группу", "dash.step2": "Добавьте учеников — ID выдаются автоматически", "dash.step3": "Подготовьте первый тест", "dash.step4": "Запланируйте онлайн-урок", "dash.step5": "Начните урок",
   "dash.next": "Следующий урок", "dash.noNext": "Нет запланированных уроков.",
@@ -1748,7 +1802,7 @@ I18N.ar = {
   "tnav.dash": "نظرة عامة", "tnav.students": "الطلاب والمعرّفات", "tnav.quizzes": "بنك الاختبارات", "tnav.lessons": "الدروس عبر الإنترنت", "tnav.exams": "الامتحانات", "tnav.profile": "الملف الشخصي",
   "dash.hello": "مرحبًا، {name}", "dash.lead": "ما يحدث في صفوفك اليوم — بنظرة واحدة.", "dash.backToLive": "العودة إلى الغرفة المباشرة",
   "dash.kStudents": "الطلاب", "dash.kGroups": "{n} مجموعات", "dash.kLessons": "الدروس المنجزة", "dash.kScheduled": "{n} مجدولة",
-  "dash.kUnderstanding": "متوسط الفهم", "dash.kUnderstandingSub": "الهدف: {n}%", "dash.kMli": "إصلاحات مثبتة",
+  "pulse.title": "نبض الصف", "pulse.lead": "نتائج القياس وإعادة القياس (↻) لكل طالب في الدروس الأخيرة. اضغط على خلية لفتح الدرس.", "pulse.all": "كل المجموعات", "pulse.avg": "آخر قياس", "pulse.delta": "مقارنة بالقياس السابق", "pulse.below": "{n} طلاب دون الهدف", "pulse.allGood": "كل الطلاب عند الهدف", "pulse.hint": "الأعمدة: الدروس الأخيرة", "pulse.focus": "يحتاجون إلى اهتمام", "pulse.emptyTitle": "لا يوجد نبض بعد", "pulse.emptyText": "بعد أول درس ستظهر نتيجة كل طالب هنا.", "dash.kUnderstanding": "متوسط الفهم", "dash.kUnderstandingSub": "الهدف: {n}%", "dash.kMli": "إصلاحات مثبتة",
   "dash.recent": "أحدث الدروس", "dash.noRecentTitle": "لم يُجرَ أي اختبار بعد", "dash.noRecentText": "ابدأ درسًا وستظهر النتائج هنا.",
   "dash.start": "5 خطوات للبدء", "dash.step1": "أنشئ مجموعة", "dash.step2": "أضف الطلاب — تُمنح المعرّفات تلقائيًا", "dash.step3": "جهّز اختبارك الأول", "dash.step4": "جدوِل درسًا عبر الإنترنت", "dash.step5": "ابدأ الدرس",
   "dash.next": "الدرس التالي", "dash.noNext": "لا توجد دروس مجدولة.",
@@ -1903,7 +1957,7 @@ I18N.zh = {
   "tnav.dash": "概览", "tnav.students": "学生与 ID", "tnav.quizzes": "题库", "tnav.lessons": "在线课堂", "tnav.exams": "考试", "tnav.profile": "个人资料",
   "dash.hello": "你好，{name}", "dash.lead": "今天各班的情况，一目了然。", "dash.backToLive": "返回直播课堂",
   "dash.kStudents": "学生", "dash.kGroups": "{n} 个班级", "dash.kLessons": "已上课程", "dash.kScheduled": "已安排 {n} 节",
-  "dash.kUnderstanding": "平均理解度", "dash.kUnderstandingSub": "目标：{n}%", "dash.kMli": "已证实的补救",
+  "pulse.title": "班级脉搏", "pulse.lead": "最近几节课中每位学生的测评与复测（↻）结果。点击格子打开该课。", "pulse.all": "全部分组", "pulse.avg": "最近一次测评", "pulse.delta": "较上次测评", "pulse.below": "{n} 名学生低于目标", "pulse.allGood": "所有学生均达标", "pulse.hint": "列：最近的课", "pulse.focus": "需要关注", "pulse.emptyTitle": "暂无脉搏数据", "pulse.emptyText": "上完第一节课后，这里会显示每位学生的结果。", "dash.kUnderstanding": "平均理解度", "dash.kUnderstandingSub": "目标：{n}%", "dash.kMli": "已证实的补救",
   "dash.recent": "最近课程", "dash.noRecentTitle": "还没有进行过测验", "dash.noRecentText": "开始上课后，结果会显示在这里。",
   "dash.start": "5 步开始", "dash.step1": "创建班级", "dash.step2": "添加学生——自动分配 ID", "dash.step3": "准备第一份测验", "dash.step4": "安排一节在线课", "dash.step5": "开始上课",
   "dash.next": "下一节课", "dash.noNext": "没有已安排的课程。",
@@ -3409,6 +3463,53 @@ function quizById(id) { return D().quizzes.find(q => q.id === id); }
 function studentAvg(sid) { return avg(D().attempts.filter(a => a.studentId === sid).map(a => a.score)); }
 function pageHead(title, sub, actions) { return `<div class="ph"><div><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ""}</div>${actions ? `<div class="ph-act">${actions}</div>` : ""}</div>`; }
 
+
+/* ---------- class pulse: interactive heatmap on the overview ---------- */
+function pulsePanel() {
+  const d = D();
+  const gid = S.ui.pulseGroup && d.groups.some(g => g.id === S.ui.pulseGroup) ? S.ui.pulseGroup : "all";
+  const lessons = d.lessons.filter(l => l.status === "ended" && (l.runs || []).length && (gid === "all" || l.groupId === gid))
+    .sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0)).slice(-6);
+  const studs = d.students.filter(s => gid === "all" || s.groupId === gid);
+  const cols = lessons.flatMap((l, j) => (l.runs || []).filter(r => r.round === "measure" || r.round === "remeasure").map(r => ({ l, r, n: j + 1, re: r.round === "remeasure" }))).slice(-8);
+  const cellOf = (s, c) => { const a = d.attempts.find(a => a.kind === "lesson" && a.lessonId === c.l.id && a.studentId === s.id && a.runId === c.r.runId); return a ? a.score : null; };
+  const rows = studs.map(s => { const cells = cols.map(c => cellOf(s, c)); const vals = cells.filter(v => v != null); return { s, cells, last: vals.length ? vals[vals.length - 1] : null }; })
+    .filter(r => r.last != null).sort((a, b) => a.last - b.last);
+  const colAvg = k => { const v = rows.map(r => r.cells[k]).filter(x => x != null); return v.length ? avg(v) : null; };
+  const overall = cols.length ? (colAvg(cols.length - 1) == null ? null : Math.round(colAvg(cols.length - 1))) : null;
+  const prevAvg = cols.length > 1 ? colAvg(cols.length - 2) : null;
+  const delta = overall != null && prevAvg != null ? Math.round(overall - prevAvg) : null;
+  const below = rows.filter(r => r.last < THRESHOLD).length;
+  const C = 2 * Math.PI * 52, frac = overall == null ? 0 : Math.max(0, Math.min(1, overall / 100));
+  const chips = [["all", tx("pulse.all")], ...d.groups.map(g => [g.id, esc(g.name)])];
+  const shown = rows.slice(0, 8);
+  const head = `<div class="panel-h"><div><h3>${I("bolt")}${tx("pulse.title")}</h3><p class="muted small">${tx("pulse.lead")}</p></div>
+    <div class="pulse-chips" role="group" aria-label="${tx("common.group")}">${chips.map(([k, n]) => `<button class="pchip ${k === gid ? "on" : ""}" data-action="pulse-group" data-id="${k}" aria-pressed="${k === gid}">${n}</button>`).join("")}</div></div>`;
+  if (!rows.length) return `<div class="panel pulse">${head}${empty("chart", tx("pulse.emptyTitle"), tx("pulse.emptyText"))}</div>`;
+  return `<div class="panel pulse">${head}
+  <div class="pulse-body">
+    <div class="pulse-gauge">
+      <svg viewBox="0 0 120 120" role="img" aria-label="${tx("pulse.avg")}: ${pct(overall)}">
+        <circle cx="60" cy="60" r="52" class="pg-bg"/>
+        <circle cx="60" cy="60" r="52" class="pg-arc ${tone(overall)}" style="--c:${C.toFixed(1)};--o:${(C * (1 - frac)).toFixed(1)}" stroke-dasharray="${C.toFixed(1)}" transform="rotate(-90 60 60)"/>
+        <line x1="60" y1="2" x2="60" y2="16" class="pg-th" transform="rotate(${THRESHOLD * 3.6} 60 60)"/>
+      </svg>
+      <div class="pg-c"><b>${pct(overall)}</b><span>${tx("pulse.avg")}</span></div>
+      ${delta ? `<span class="pg-delta ${delta > 0 ? "up" : "down"}">${delta > 0 ? "▲ +" : "▼ "}${num(delta)} · ${tx("pulse.delta")}</span>` : ""}<p class="pg-note small">${below ? tx("pulse.below", { n: num(below) }) : tx("pulse.allGood")}</p>
+    </div>
+    <div class="pulse-map">
+      <div class="hm" style="--cols:${cols.length}">
+        <span></span>${cols.map(c => `<span class="hm-h ${c.re ? "re" : ""}" title="${esc(c.l.title)}">${num(c.n)}${c.re ? "↻" : ""}</span>`).join("")}
+        ${shown.map((r, i) => `<a class="hm-n" href="#pupil-${r.s.id}">${avatar(r.s.name)}<span>${esc(r.s.name)}</span></a>${r.cells.map((v, j) => v == null
+          ? `<span class="hm-c none"></span>`
+          : `<a class="hm-c ${tone(v)}" href="#lesson-${cols[j].l.id}" style="--i:${i * cols.length + j};--a:${(0.35 + 0.65 * v / 100).toFixed(2)}" aria-label="${esc(r.s.name)} · ${esc(cols[j].l.title)} · ${pct(v)}"><span class="v">${num(v)}</span><span class="tip"><b>${esc(r.s.name)}</b>${esc(cols[j].l.title)}${cols[j].re ? " · " + tx("live.remeasure") : ""} · ${pct(v)}</span></a>`).join("")}`).join("")}
+      </div>
+      <div class="hm-leg small muted"><span><i class="good"></i>${THRESHOLD}%+</span><span><i class="warn"></i>40–${THRESHOLD - 1}%</span><span><i class="bad"></i>&lt;40%</span><span class="hm-hint">${tx("pulse.hint")}</span></div>
+    </div>
+  </div>
+  ${below ? `<div class="pulse-focus"><h4>${tx("pulse.focus")}</h4><div class="pf-row">${rows.filter(r => r.last < THRESHOLD).slice(0, 3).map(r => `<a class="pf" href="#pupil-${r.s.id}">${avatar(r.s.name)}<div><b>${esc(r.s.name)}</b><span class="muted small">${esc(groupName(r.s.groupId))}</span></div><span class="score ${tone(r.last)}">${pct(Math.round(r.last))}</span></a>`).join("")}</div></div>` : ""}
+</div>`;
+}
 /* ---------- overview ---------- */
 function dashView() {
   const d = D();
@@ -3432,6 +3533,7 @@ function dashView() {
     ${kpi(tx("dash.kUnderstanding"), pct(avg(firstMeasures)), tx("dash.kUnderstandingSub", { n: THRESHOLD }), "target")}
     ${kpi("MLI", num(mli), tx("dash.kMli"), "bolt")}
   </div>
+  ${pulsePanel()}
   <div class="grid-2">
     <div class="panel">
       <div class="panel-h"><h3>${tx("dash.recent")}</h3><a href="#lessons" class="muted small">${tx("common.all")}</a></div>
@@ -4600,6 +4702,7 @@ document.addEventListener("click", async (ev) => {
 
       /* groups & students */
       case "pick-group": S.ui.groupId = id; S.ui.newStudents = []; render(true); break;
+      case "pulse-group": S.ui.pulseGroup = id; render(true); break;
       case "delete-group": await api.deleteGroup(id); S.ui.confirm = null; S.ui.groupId = null; toast(t("toast.deleted")); break;
       case "delete-student": await api.deleteStudent(id); S.ui.confirm = null; toast(t("toast.deleted")); break;
       case "regen-code": { const c = await api.regenerateCode(id); S.ui.confirm = null; toast(t("toast.newId", { code: c })); break; }
