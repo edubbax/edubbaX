@@ -6,7 +6,8 @@
    T[lang].title / T[lang].desc -> document title, meta description, Open Graph */
 (function () {
   var SITE = 'https://edubbax.vercel.app';
-  var DEF = 'az';
+  var DEF = 'az';                                                 // default language of the site
+  var PDEF = (document.body && document.body.dataset.def) || DEF; // default language of this page (investors: en)
   var LOCALE = { az: 'az_AZ', tr: 'tr_TR', en: 'en_US' };
   var NAV = {
     az: { skip: 'Əsas məzmuna keç', menu: 'Menyu', navLabel: 'Əsas menyu', footLabel: 'Sayt xəritəsi', nCourses: 'Kurslar üçün', nPlans: 'Planlar', nSample: 'Nümunə hesabat', nDemo: 'Demo', nInv: 'İnvestorlar', nWait: 'Pilot müraciəti', nPrivacy: 'Məxfilik', nTerms: 'İstifadə şərtləri', nHome: 'Ana səhifə', ctaPilot: 'Pilot üçün müraciət et', ctaShort: 'Pilot' },
@@ -14,14 +15,15 @@
     en: { skip: 'Skip to main content', menu: 'Menu', navLabel: 'Main menu', footLabel: 'Site map', nCourses: 'For centres', nPlans: 'Plans', nSample: 'Sample report', nDemo: 'Demo', nInv: 'Investors', nWait: 'Pilot application', nPrivacy: 'Privacy', nTerms: 'Terms of use', nHome: 'Home', ctaPilot: 'Apply for the pilot', ctaShort: 'Pilot' }
   };
   function langUrl(path, l) {
+    var def = /^\/investors/.test(path) ? 'en' : DEF;
     var parts = path.split('#'), base = parts[0];
-    var q = l === DEF ? '' : (base.indexOf('?') > -1 ? '&' : '?') + 'lang=' + l;
+    var q = l === def ? '' : (base.indexOf('?') > -1 ? '&' : '?') + 'lang=' + l;
     return base + q + (parts[1] ? '#' + parts[1] : '');
   }
   function setMeta(sel, attr, val) { var m = document.querySelector(sel); if (m) m.setAttribute(attr, val); }
 
   window.edxI18n = function (T, onChange) {
-    var langs = Object.keys(T), cur = DEF;
+    var langs = Object.keys(T), cur = PDEF;
     function apply(l) {
       var s = Object.assign({}, NAV[l] || NAV[DEF], T[l] || T[DEF]), fb = Object.assign({}, NAV[DEF], T[DEF]);
       cur = l;
@@ -37,14 +39,14 @@
       setMeta('link[rel=canonical]', 'href', url);
       setMeta('meta[property="og:url"]', 'content', url);
       setMeta('meta[property="og:locale"]', 'content', LOCALE[l] || LOCALE[DEF]);
-      try { var u = new URL(location.href); if (l === DEF) u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+      try { var u = new URL(location.href); if (l === PDEF) u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
       try { localStorage.setItem('edx_lang', l); localStorage.setItem('edubbax.lang', l); } catch (e) {}
       if (onChange) onChange(l, s);
     }
     document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.l); closeMenu(); }); });
     var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
-    if (!T[q]) { try { q = localStorage.getItem('edx_lang') || ''; } catch (e) { q = ''; } }
-    if (!T[q]) { var n = (navigator.language || '').slice(0, 2).toLowerCase(); q = T[n] ? n : (T[DEF] ? DEF : langs[0]); }
+    if (!T[q]) { try { q = localStorage.getItem('edubbax.lang') || localStorage.getItem('edx_lang') || ''; } catch (e) { q = ''; } }
+    if (!T[q]) { var n = (navigator.language || '').slice(0, 2).toLowerCase(); q = T[n] ? n : (T[PDEF] ? PDEF : langs[0]); }
     apply(q);
     return { get lang() { return cur; }, set: apply };
   };

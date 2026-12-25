@@ -53,10 +53,10 @@
   --fg: #F3EFE4;
   --fg-2: #C9C3B3;
   --muted: #8E8878;
-  --gold: #D9A92B;
+  --gold: #D4AF37;
   --gold-2: #F0C24B;
   --gold-ink: #1A1404;
-  --gold-soft: rgba(217, 169, 43, .14);
+  --gold-soft: rgba(212, 175, 55, .14);
   --good: #3FB27F;
   --good-soft: rgba(63, 178, 127, .14);
   --warn: #E39A3B;
@@ -75,16 +75,6 @@
   --r-s: 9px;
   color-scheme: dark;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F6F5F1; --bg-2: #EEECE5; --surface: #FFFFFF; --surface-2: #F7F5EF; --line: #E3DFD3; --line-2: #D3CEBF;
-    --fg: #17150F; --fg-2: #3E3A30; --muted: #716B5B; --gold: #A97C08; --gold-2: #C8960F; --gold-ink: #FFFDF6; --gold-soft: rgba(169, 124, 8, .11);
-    --good: #1E8A5A; --good-soft: rgba(30, 138, 90, .11); --warn: #B86A0E; --warn-soft: rgba(184, 106, 14, .12); --bad: #C23B34; --bad-soft: rgba(194, 59, 52, .1);
-    --info: #2F6DB5; --info-soft: rgba(47, 109, 181, .1); --chalkboard: #23302A; --chalk: #F3EFE4;
-    --shadow: 0 1px 2px rgba(23,21,15,.05), 0 12px 32px -20px rgba(23,21,15,.25);
-    color-scheme: light;
-  }
-}
 :root[data-theme="light"] {
   --bg: #F6F5F1; --bg-2: #EEECE5; --surface: #FFFFFF; --surface-2: #F7F5EF; --line: #E3DFD3; --line-2: #D3CEBF;
   --fg: #17150F; --fg-2: #3E3A30; --muted: #716B5B; --gold: #A97C08; --gold-2: #C8960F; --gold-ink: #FFFDF6; --gold-soft: rgba(169, 124, 8, .11);
@@ -96,7 +86,7 @@
 
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--f-body); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
 :lang(ar) { --f-display: "IBM Plex Sans Arabic", var(--f-body); }
 :lang(zh) { --f-display: "Songti SC", "Noto Serif SC", "SimSun", serif; }
@@ -136,17 +126,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pad-xl { padding-block: 120px; }
 
 /* ---------- wordmark ---------- */
-.wm { display: inline-flex; align-items: baseline; gap: 1px; line-height: 1; white-space: nowrap; direction: ltr; }
-.wm-e { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.62rem; color: var(--gold); letter-spacing: -.01em; }
-.wm-x { position: relative; font-family: "Onest", system-ui, sans-serif; font-weight: 800; font-size: 1.42rem; color: var(--fg); margin-inline-start: 1px; }
-.wm-s { position: absolute; width: 10px; height: 10px; top: -9px; left: 50%; transform: translateX(-50%); color: var(--muted); }
-.wm.sm .wm-e { font-size: 1.35rem; } .wm.sm .wm-x { font-size: 1.18rem; }
-.wm.md .wm-e { font-size: 2.1rem; } .wm.md .wm-x { font-size: 1.85rem; } .wm.md .wm-s { width: 13px; height: 13px; top: -12px; }
+:root { --lg-e: #D4AF37; --lg-x: #FFFFFF; --lg-s: #8E8878; }
+:root[data-theme="light"] { --lg-e: #A67C0A; --lg-x: #121212; --lg-s: #8A8478; }
+.wm { display: block; width: 105px; height: 34px; }
+.wm.sm { width: 93px; height: 30px; } .wm.md { width: 149px; height: 48px; }
+.sheet-brand { margin-bottom: 8px; }
+.sheet-brand .wm { width: 87px; height: 28px; --lg-e: #121212; --lg-x: #121212; --lg-s: #121212; }
 
 /* ---------- top bar ---------- */
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .topbar-in { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; gap: 20px; height: 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.brand { text-decoration: none; padding-top: 8px; }
+.brand { text-decoration: none; display: inline-flex; padding: 4px 0; }
 .nav { display: flex; gap: 4px; margin-inline-start: 12px; }
 .nav-a { text-decoration: none; color: var(--fg-2); padding: 8px 12px; border-radius: 999px; font-weight: 500; font-size: .93rem; }
 .nav-a:hover { color: var(--fg); background: var(--surface); }
@@ -336,7 +326,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sub-h { font-size: 1.9rem; margin: 48px 0 18px; }
 .ceo { display: grid; grid-template-columns: 300px 1fr; gap: 44px; align-items: start; margin-top: 36px; padding: 36px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
 .ceo-portrait { aspect-ratio: 4 / 5; max-width: 100%; border-radius: 18px; background: radial-gradient(120% 90% at 30% 20%, #2a2516, #0f0e0b 70%); display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid var(--line); }
-.ceo-portrait span { font-family: "Cormorant Garamond", Georgia, serif; font-size: 6.5rem; color: #D9A92B; font-weight: 600; letter-spacing: -.02em; }
+.ceo-portrait span { font-family: "Cormorant Garamond", Georgia, serif; font-size: 6.5rem; color: #D4AF37; font-weight: 600; letter-spacing: -.02em; }
 .ceo-s { position: absolute; width: 26px; height: 26px; top: 22%; right: 22%; color: #F3EFE4; opacity: .85; }
 .ceo-role { color: var(--gold); text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 600; }
 :lang(ar) .ceo-role, :lang(zh) .ceo-role { text-transform: none; letter-spacing: 0; }
@@ -378,6 +368,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
 input:disabled { opacity: .6; }
 .form-err { color: var(--bad); font-size: .86rem; min-height: 0; display: none; }
 .form-err.show { display: block; }
+.forgot { align-self: flex-end; margin-top: -6px; font-size: .88rem; color: var(--fg-2); text-underline-offset: 3px; } .forgot:hover { color: var(--gold); }
+.sent-ok { padding: 14px 16px; border-radius: 12px; background: var(--good-soft); color: var(--fg); font-size: .93rem; }
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .row-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; }
 .inline-form { display: flex; gap: 8px; align-items: center; }
@@ -452,6 +444,7 @@ input:disabled { opacity: .6; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; min-width: 0; }
 .panel > h3, .panel-h h3 { display: flex; align-items: center; gap: 8px; }
 .panel > h3 { margin-bottom: 12px; }
+.panel > p + .btn { margin-top: 12px; } .panel > .btn + .btn { margin-top: 6px; }
 .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .panel-h h3 .ic, .panel > h3 .ic { color: var(--gold); }
 .panel.notice { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
@@ -460,8 +453,9 @@ input:disabled { opacity: .6; }
 .kpis:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .kpi-top { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; font-weight: 500; }
+.kpi-top span { display: inline-block; } .kpi-top span::first-letter { text-transform: uppercase; }
 .kpi-top .ic { width: 16px; height: 16px; color: var(--gold); }
-.kpi-v { font-family: var(--f-display); font-size: 2.3rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi-v { font-family: var(--f-display); font-size: 2.3rem; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 :lang(ar) .kpi-v, :lang(zh) .kpi-v { font-family: var(--f-body); font-weight: 700; font-size: 2rem; }
 .kpi-s { color: var(--muted); font-size: .8rem; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -578,6 +572,8 @@ input:disabled { opacity: .6; }
 .run { display: flex; flex-direction: column; gap: 10px; }
 .run .panel-h { margin-bottom: 4px; }
 
+.demo-bar { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; padding: 10px 12px 10px 16px; margin-bottom: 22px; border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 14px; background: var(--gold-soft); font-size: .92rem; }
+.demo-bar > .ic { color: var(--gold); } .demo-bar span { flex: 1 1 200px; }
 /* ---------- live room ---------- */
 .main.bare { min-height: 100vh; }
 .room { display: flex; flex-direction: column; min-height: 100vh; }
@@ -592,7 +588,7 @@ input:disabled { opacity: .6; }
 .stage { display: flex; flex-direction: column; gap: 14px; }
 .board-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line-2); cursor: pointer; padding: 0; }
-.swatch.ink { background: #F3EFE4; } .swatch.gold { background: #D9A92B; } .swatch.red { background: #E0564F; } .swatch.green { background: #3FB27F; }
+.swatch.ink { background: #F3EFE4; } .swatch.gold { background: #D4AF37; } .swatch.red { background: #E0564F; } .swatch.green { background: #3FB27F; }
 .swatch.on { outline: 2px solid var(--fg); outline-offset: 2px; }
 .board-wrap { position: relative; border-radius: 12px; overflow: hidden; background: var(--chalkboard); border: 1px solid var(--line); box-shadow: inset 0 0 60px rgba(0,0,0,.35); }
 .board { display: block; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; touch-action: none; cursor: crosshair; }
@@ -606,7 +602,7 @@ canvas[data-board="student"] { cursor: default; }
 .answered b { font-family: var(--f-display); font-size: 3rem; line-height: 1; }
 .big-u { display: flex; flex-direction: column; align-items: center; padding: 18px; border-radius: 14px; background: var(--bg-2); text-align: center; }
 .big-u span { color: var(--muted); font-size: .86rem; }
-.big-u b { font-family: var(--f-display); font-size: 4rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.big-u b { font-family: var(--f-display); font-size: 4rem; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
 :lang(ar) .big-u b, :lang(zh) .big-u b { font-family: var(--f-body); font-size: 3.4rem; }
 .big-u.good b { color: var(--good); } .big-u.warn b { color: var(--warn); } .big-u.bad b { color: var(--bad); }
 .big-u small { color: var(--muted); }
@@ -757,6 +753,12 @@ canvas[data-board="student"] { cursor: default; }
   .demo-row { grid-template-columns: 1fr; gap: 4px; }
 }
 
+@media (max-width: 520px) {
+  .tbl .who .av { display: none; }
+  .tbl .code-chip { font-size: .78rem; padding: 3px 7px; letter-spacing: 0; } .tbl .code-chip .ic { display: none; }
+  .tbl th, .tbl td { padding-inline: 5px; }
+  .tbl .pill { font-size: .66rem; padding: 2px 7px; letter-spacing: 0; }
+}
 /* ---- public-profile.css ---- */
 .nav-badge { margin-inline-start: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: var(--gold-ink); font-size: .72rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .pp-top { align-items: start; }
@@ -864,8 +866,9 @@ canvas[data-board="student"] { cursor: default; }
 <p>EdubbaX müəllimə dərsin içində kimin başa düşdüyünü göstərir: materialdan AI ilə test, şəxsi ID ilə qoşulma, avtomatik nəticə, valideyn hesabatı və ödəniş uçotu. Tətbiqdən istifadə üçün JavaScript-i açın.</p>
 <p><a href="/courses">Tədris mərkəzləri üçün</a> · <a href="/sample-report">Nümunə hesabat</a> · <a href="/waitlist">Pilot üçün müraciət</a> · <a href="/investors">İnvestorlar</a> · <a href="/privacy">Məxfilik</a> · <a href="/terms">İstifadə şərtləri</a></p>
 </div></noscript></div>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<div id="mn-slot" hidden></div>
+<script src="/config.js"></script>
+<script defer src="/assets/vendor/supabase-2.45.4.js"></script>
 <script src="/lib/profile-render.js"></script>
 <script>
 /* ---- i18n-az.js ---- */
@@ -879,11 +882,11 @@ I18N.az = {
   "footer.tag": "Müəllim dərsin içində görür: kim başa düşdü, kim geri qaldı.", "footer.product": "Məhsul", "footer.company": "Şirkət",
 
   "home.eyebrow": "Real vaxtda öyrənmə dövrəsi", "home.title": "Kim başa düşdü, kim itdi — dərs bitmədən bil.",
-  "home.lead": "EdubbaX online dərsi, şəxsi ID ilə qoşulmanı və dərs içi testləri bir sistemdə birləşdirir. Sinifin anlama səviyyəsi 65%-dən aşağı düşəndə dərhal görürsən, elə həmin dərsdə düzəldirsən.",
+  "home.lead": "EdubbaX onlayn dərsi, şəxsi ID ilə qoşulmanı və dərs içi testləri bir sistemdə birləşdirir. Sinifin anlama səviyyəsi 65%-dən aşağı düşəndə dərhal görürsən, elə həmin dərsdə düzəldirsən.",
   "home.ctaTeacher": "Müəllim kimi başla", "home.ctaStudent": "Şagirdəm: ID ilə qoşul", "home.ctaDemo": "Hazır demo hesaba bax",
   "home.demoFirst": "İlk ölçmə", "home.demoAgain": "Yenidən ölçmə", "home.demoPlan": "2 dəqiqəlik təkrar izah planı hazırdır",
   "home.loopEyebrow": "İşıqlandırılmış dövrə", "home.loopTitle": "Beş addım. Hər dərsdə.", "home.loopLead": "Ənənəvi alətlər keçmişi göstərir. EdubbaX indini göstərir və boşluğun bağlandığını sübut edir.",
-  "loop.teach": "Öyrət", "loop.teach.d": "Online dərsi EdubbaX-da aparırsan: video, canlı lövhə, chat.",
+  "loop.teach": "Öyrət", "loop.teach.d": "Onlayn dərsi EdubbaX-da aparırsan: video, canlı lövhə, çat.",
   "loop.measure": "Ölç", "loop.measure.d": "Planlanmış vaxtda qısa test avtomatik bütün şagirdlərə düşür.",
   "loop.detect": "Aşkarla", "loop.detect.d": "Anlama 65%-dən aşağıdırsa, sistem ən çox səhv edilən sualı göstərir.",
   "loop.intervene": "Müdaxilə et", "loop.intervene.d": "2 dəqiqəlik plan: nəyi, necə yenidən izah edəsən.",
@@ -892,8 +895,8 @@ I18N.az = {
   "role.teacher": "Müəllim", "role.teacher.1": "Özü hesab açır və daxil olur", "role.teacher.2": "Şagirdlərin adlarını yazır — hər birinə avtomatik şəxsi ID verilir", "role.teacher.3": "Dərsi aparır, testi başladır, nəticəni anında görür",
   "role.student": "Şagird", "role.student.1": "Heç bir qeydiyyat yoxdur — yalnız şəxsi ID", "role.student.2": "ID ilə canlı dərsə avtomatik qoşulur", "role.student.3": "Testə ID ilə girir, nəticəsini dərhal alır",
   "role.parent": "Valideyn", "role.parent.1": "Övladının fərdi hesabat linkini alır", "role.parent.2": "Yalnız öz övladının nəticələrini görür", "role.parent.note": "Linki müəllim paylaşır.",
-  "home.featEyebrow": "MVP imkanları", "home.featTitle": "Online dərs üçün lazım olan hər şey",
-  "feat.live": "Online dərs aparma", "feat.live.d": "Video otağı linki, canlı lövhə, qeydlər, chat və əl qaldırma bir ekranda.",
+  "home.featEyebrow": "MVP imkanları", "home.featTitle": "Onlayn dərs üçün lazım olan hər şey",
+  "feat.live": "Onlayn dərs aparma", "feat.live.d": "Video otağı linki, canlı lövhə, qeydlər, çat və əl qaldırma bir ekranda.",
   "feat.id": "Şəxsi ID ilə qoşulma", "feat.id.d": "Müəllim şagirdi yazan kimi EX-XXX-XXXX formatında unikal ID yaranır.",
   "feat.quiz": "Dərs içi testlər", "feat.quiz.d": "1–3 yoxlama nöqtəsi dərs müddətinə bərabər paylanır və avtomatik başlayır.",
   "feat.auto": "Avtomatik nəticə", "feat.auto.d": "Şagird cavabı göndərən an bal hesablanır, ID-yə yazılır, müəllimə görünür.",
@@ -903,7 +906,7 @@ I18N.az = {
 
   "about.eyebrow": "Haqqımızda", "about.title": "EdubbaX-ın arxasındakı insanlar", "about.ceoRole": "Direktor və CEO",
   "about.quote": "Müəllim kimin başa düşmədiyini imtahandan sonra yox, dərsin içində bilməlidir.",
-  "about.bio1": "Omar Heydar EdubbaX-ın qurucusu və CEO-sudur. O, müəllim və təlimçidir, öz şagirdlərinə Zoom və Google Meet üzərindən online dərs keçir.",
+  "about.bio1": "Omar Heydar EdubbaX-ın qurucusu və CEO-sudur. O, müəllim və təlimçidir, öz şagirdlərinə Zoom və Google Meet üzərindən onlayn dərs keçir.",
   "about.bio2": "EdubbaX ideyası onun öz dərslərində gördüyü boşluqdan yaranıb: ekranın o biri tərəfində kimin başa düşdüyünü, kimin isə susaraq geri qaldığını bilmək mümkün deyildi.",
   "about.bio3": "Bu gün Omar EdubbaX-ı əvvəlcə müstəqil repetitorlar, sonra kurs mərkəzləri və məktəblər üçün qurur. Məqsəd sadədir: hər müəllimin dərsin içində görməsi və elə orada düzəltməsi.",
   "about.missionTitle": "Missiya", "about.mission": "Müəllimə real vaxtda geri-bildirim vermək ki, heç bir şagird səssizcə geri qalmasın.",
@@ -991,12 +994,12 @@ I18N.az = {
   "center.method": "Reytinq metodu", "center.notApproved": "təklif — təsdiqlənməyib", "center.methodText": "Reytinq 0–100: ilk ölçmə anlama faizi, testlərin orta balı, davamiyyət, fəallıq (dövrdə 10 dərs = 100) və MLI (dərs başına təkrar izahdan sonra hədəfə çatma). Boş göstəricilər hesaba qatılmır.",
   "center.methodNote": "Çəkiləri dəyişə bilərsiniz (yalnız bu brauzerdə). Metodu istifadə etməzdən əvvəl müəllimlər və təhsil monitorinqi mütəxəssisi ilə razılaşdırın; 3 dərsdən az olanların reytinqi etibarlı deyil.",
   "center.w_understanding": "Anlama (%)", "center.w_score": "Orta bal (%)", "center.w_attendance": "Davamiyyət (%)", "center.w_activity": "Fəallıq (%)", "center.w_mli": "MLI (%)",
-  "tnav.dash": "İcmal", "tnav.students": "Şagirdlər və ID-lər", "tnav.quizzes": "Test bankı", "tnav.lessons": "Online dərslər", "tnav.exams": "İmtahanlar", "tnav.profile": "Profil",
+  "tnav.dash": "İcmal", "tnav.students": "Şagirdlər və ID-lər", "tnav.quizzes": "Test bankı", "tnav.lessons": "Onlayn dərslər", "tnav.exams": "İmtahanlar", "tnav.profile": "Profil",
   "dash.hello": "Salam, {name}", "dash.lead": "Bu gün sinifinizdə nə baş verir — bir baxışda.", "dash.backToLive": "Canlı otağa qayıt",
   "dash.kStudents": "Şagirdlər", "dash.kGroups": "{n} qrup", "dash.kLessons": "Keçirilmiş dərslər", "dash.kScheduled": "{n} planlaşdırılıb",
   "pulse.title": "Sinfin nəbzi", "pulse.lead": "Son dərslərdə hər şagirdin ölçmə və yenidən ölçmə (↻) nəticəsi. Xanaya toxun, dərsə keç.", "pulse.all": "Bütün qruplar", "pulse.avg": "Son ölçmə", "pulse.delta": "əvvəlki ölçmədən", "pulse.below": "{n} şagird hədəfdən aşağıdır", "pulse.allGood": "Bütün şagirdlər hədəfdədir", "pulse.hint": "Sütunlar: son dərslər", "pulse.focus": "Diqqət tələb edənlər", "pulse.emptyTitle": "Hələ nəbz yoxdur", "pulse.emptyText": "İlk dərsi keçirəndə burada hər şagirdin nəticəsi görünəcək.", "dash.kUnderstanding": "Orta anlama", "dash.kUnderstandingSub": "Hədəf: {n}%", "dash.kMli": "Sübut olunmuş düzəlişlər",
   "dash.recent": "Son dərslər", "dash.noRecentTitle": "Hələ test keçirilməyib", "dash.noRecentText": "Dərsi başladın — nəticələr burada görünəcək.",
-  "dash.start": "Başlamaq üçün 5 addım", "dash.step1": "Qrup yaradın", "dash.step2": "Şagirdləri yazın — ID-lər avtomatik verilir", "dash.step3": "İlk testi hazırlayın", "dash.step4": "Online dərs planlaşdırın", "dash.step5": "Dərsi başladın",
+  "dash.start": "Başlamaq üçün 5 addım", "dash.step1": "Qrup yaradın", "dash.step2": "Şagirdləri yazın — ID-lər avtomatik verilir", "dash.step3": "İlk testi hazırlayın", "dash.step4": "Onlayn dərs planlaşdırın", "dash.step5": "Dərsi başladın",
   "dash.next": "Növbəti dərs", "dash.noNext": "Planlaşdırılmış dərs yoxdur.",
   "dash.qStudents": "Şagird əlavə et", "dash.qQuiz": "Test yarat", "dash.qExam": "İmtahan aç", "dash.qStudentView": "Şagird görünüşü",
 
@@ -1025,10 +1028,10 @@ I18N.az = {
   "ai.needTopic": "Əvvəlcə testin adını və ya mövzusunu yazın.", "ai.done": "{n} sual əlavə olundu", "ai.failed": "Suallar yaradılmadı. Yenidən cəhd edin.", "ai.denied": "AI istifadəsinə icazə verilmədi.", "ai.rate": "Çox sorğu göndərildi. Bir az sonra yoxlayın.",
   "ai.tooBig": "Fayl çox böyükdür (maks. 6 MB).", "ai.busyModel": "AI hazırda çox yüklüdür. 1 dəqiqə sonra yenidən cəhd edin.", "ai.noKey": "Serverdə AI açarı tapılmadı (GEMINI_API_KEY).", "ai.badType": "Bu fayl növü dəstəklənmir.", "ai.readFail": "Faylı oxumaq alınmadı.", "ai.attached": "Əlavə edilmiş fayl", "ai.remove": "Sil", "ai.cloudOnly": "PDF və şəkil faylları yalnız bulud rejimində işləyir.", "ai.loaded": "{name} yükləndi", "ai.defaultTitle": "Yeni test",
 
-  "lessons.title": "Online dərslər", "lessons.lead": "Dərsi planlaşdırın, yoxlama nöqtələri seçin və başladın. Şagirdlər öz ID-ləri ilə avtomatik qoşulur.",
+  "lessons.title": "Onlayn dərslər", "lessons.lead": "Dərsi planlaşdırın, yoxlama nöqtələri seçin və başladın. Şagirdlər öz ID-ləri ilə avtomatik qoşulur.",
   "lessons.new": "Yeni dərs", "lessons.anytime": "İstənilən vaxt", "lessons.noCheckpoints": "yoxlama nöqtəsi yoxdur", "lessons.checkpoints": "yoxlama",
   "lessons.start": "Dərsi başlat", "lessons.openRoom": "Canlı otağa keç", "lessons.report": "Hesabat",
-  "lessons.emptyTitle": "Hələ dərs yoxdur", "lessons.emptyText": "İlk online dərsinizi yaradın — 1 dəqiqə çəkir.",
+  "lessons.emptyTitle": "Hələ dərs yoxdur", "lessons.emptyText": "İlk onlayn dərsinizi yaradın — 1 dəqiqə çəkir.",
   "lessons.needGroup": "Əvvəlcə qrup və şagird lazımdır", "lessons.needGroupText": "Dərs bir qrup üçün keçirilir; şagirdlər o qrupun ID-ləri ilə qoşulur.",
   "lessons.fTitle": "Dərsin mövzusu", "lessons.fTitlePh": "məs. Xətti tənliklər — 2-ci dərs", "lessons.fDuration": "Müddət", "lessons.fWhen": "Vaxt (istəyə bağlı)",
   "lessons.fCheckpoints": "Yoxlama nöqtələri (1–3 test)", "lessons.checkpointsHint": "Seçilən testlər dərs müddətinə bərabər paylanır (məs. 45 dəq, 3 test → 15′, 30′, 45′).", "lessons.noQuizzes": "Test bankı boşdur.",
@@ -1047,9 +1050,9 @@ I18N.az = {
   "live.gapClosed": "Boşluq bağlandı", "live.ready": "Sinif hazırdır", "live.readyText": "Anlama {u}% — hədəf {n}% keçildi.", "live.byQuestion": "Suallar üzrə",
   "live.checkpoints": "Yoxlama nöqtələri", "live.auto": "Avtomatik", "live.running": "gedir", "live.launchNow": "İndi başlat", "live.noSlots": "Bu dərsə test bağlanmayıb. Aşağıdan istənilən testi dərhal başlada bilərsiniz.", "live.adhoc": "Testi indi başlat",
   "live.students": "Şagirdlər", "live.stOnline": "Onlayn", "live.stLeft": "Çıxıb", "live.stAbsent": "Qoşulmayıb", "live.lowerHand": "Əli endir",
-  "live.chat": "Chat", "live.chatEmpty": "Hələ mesaj yoxdur.", "live.chatPhT": "Sinifə yaz…", "live.chatPhS": "Müəllimə sual yaz…", "live.send": "Göndər", "live.joinVideo": "Videoya qoşul",
+  "live.chat": "Çat", "live.chatEmpty": "Hələ mesaj yoxdur.", "live.chatPhT": "Sinifə yaz…", "live.chatPhS": "Müəllimə sual yaz…", "live.send": "Göndər", "live.joinVideo": "Videoya qoşul",
   "plan.1": "“{q}” sualını lövhədə birlikdə addım-addım həll edin (40 san).", "plan.2": "Ən çox seçilən “{w}” cavabını göstərin və niyə səhv olduğunu izah edin (40 san).", "plan.2b": "Ən çox rast gəlinən səhvi lövhədə göstərib düzəldin (40 san).",
-  "plan.3": "Oxşar bir nümunə verin, şagirdlər cavabı chat-a yazsın (40 san).", "plan.4": "“Yenidən ölç” düyməsini basın — boşluğun bağlandığını yoxlayın.",
+  "plan.3": "Oxşar bir nümunə verin, şagirdlər cavabı çat-a yazsın (40 san).", "plan.4": "“Yenidən ölç” düyməsini basın — boşluğun bağlandığını yoxlayın.",
 
   "exams.title": "İmtahanlar", "exams.lead": "Testi qrupa imtahan kimi açın. Şagird ID ilə daxil olan kimi imtahan onun panelində görünür, nəticə avtomatik yazılır.",
   "exams.new": "İmtahan aç", "exams.noLimit": "Vaxt limiti yoxdur", "exams.submitted": "təhvil verib", "exams.view": "Nəticələr",
@@ -2049,6 +2052,181 @@ I18N.zh = {
   "demo.quiz1": "一元一次方程", "demo.quiz1Topic": "含一个未知数的方程", "demo.quiz2": "分数", "demo.quiz2Topic": "分数运算",
 };
 
+/* ---- i18n-extra.js: later additions and corrections; they override the blocks above ---- */
+Object.assign(I18N.az, {
+  "exp.title": "Məlumatlarımı yüklə", "exp.text": "Şagirdlər, nəticələr və ödəniş qeydləri Excel-də açılan cədvəllər kimi, testlər ayrıca faylda.", "exp.btn": "Yüklə (.zip)", "exp.done": "Fayl hazırdır", "report.correct": "Düzgün", "report.total": "Sual sayı",
+  "auth.forgot": "Şifrəni unutmusunuz?", "auth.resetTitle": "Şifrəni bərpa edin", "auth.resetLead": "E-poçtunuzu yazın, yeni şifrə təyin etmək üçün link göndərək.", "auth.resetBtn": "Link göndər",
+  "auth.resetSent": "Bu e-poçtla hesab varsa, link göndərildi. Gələn qutusunu və spam qovluğunu yoxlayın.", "auth.newTitle": "Yeni şifrə təyin edin", "auth.newPass": "Yeni şifrə", "auth.newDone": "Şifrə yeniləndi",
+  "auth.samePass": "Yeni şifrə köhnəsindən fərqli olmalıdır.", "auth.linkExpired": "Linkin vaxtı bitib. Yenisini istəyin.", "auth.passHint": "Ən azı 8 simvol.", "demo.bar": "Demo hesabındasınız. Adlar və nəticələr nümunədir, istədiyinizi dəyişə bilərsiniz.",
+  "demo.barCta": "Pulsuz hesab aç", "nav.waitlist": "Pilot müraciəti", "home.featEyebrow": "İmkanlar", "ai.off": "Demo hesabında AI söndürülüb. Öz hesabınızda mövzu və ya fayldan bir neçə saniyəyə sual yaradır. Burada sualları əl ilə yaza bilərsiniz.",
+  "ai.noKey": "AI xidməti hazırda əlçatan deyil. Bizə yazın.", "ai.cloudOnly": "PDF və şəkil faylları yalnız real hesabda işləyir.", "profile.localText": "Demo hesabı: məlumatlar yalnız bu brauzerdə saxlanır. Şagird görünüşünü yoxlamaq üçün eyni brauzerdə ikinci tab açın.", "profile.cloudText": "Məlumatlar Avropa İttifaqında (Frankfurt) şifrəli serverdə saxlanır. Şagirdlər istənilən cihazdan ID ilə qoşulur.",
+  "mode.cloud": "Bütün cihazlarda sinxron", "home.title": "Kim başa düşdü, kim geri qaldı: dərs bitmədən bilin.", "home.lead": "EdubbaX onlayn dərsi, şəxsi ID ilə qoşulmanı və dərs içi testləri bir sistemdə birləşdirir. Sinfin anlama səviyyəsi 65%-dən aşağı düşəndə dərhal görürsünüz və elə həmin dərsdə düzəldirsiniz.", "home.ctaTeacher": "Müəllim kimi başlayın",
+  "home.ctaDemo": "Demoya baxın", "home.loopEyebrow": "İşıqlı Dövrə", "home.eyebrow": "Real vaxtda öyrənmə", "loop.teach.d": "Onlayn dərsi EdubbaX-da aparırsınız: video, canlı lövhə, çat.",
+  "loop.intervene.d": "2 dəqiqəlik plan: nəyi və necə yenidən izah etməli.", "loop.remeasure.d": "Eyni test yenidən açılır. Boşluq bağlanıbsa, MLI-də qeyd olunur.", "role.teacher.2": "Şagirdlərin adlarını yazır, hər birinə avtomatik şəxsi ID verilir", "role.student.1": "Qeydiyyat yoxdur, yalnız şəxsi ID",
+  "feat.reports.d": "Dərs, şagird və sual üzrə hesabat. MLI sübut olunmuş düzəlişlərin sayıdır.", "home.finalTitle": "İlk dərsinizi bu gün keçin.", "home.finalLead": "Hesab açın, qrupunuzu yaradın, şagirdlərin ID-lərini paylayın. Beş dəqiqəlik işdir.",
+});
+Object.assign(I18N.en, {
+  "exp.title": "Download my data", "exp.text": "Students, results and payment records as tables that open in Excel, plus your quizzes in a separate file.", "exp.btn": "Download (.zip)", "exp.done": "The file is ready", "report.correct": "Correct", "report.total": "Questions",
+  "auth.forgot": "Forgot your password?", "auth.resetTitle": "Reset your password", "auth.resetLead": "Enter your email and we will send a link to set a new password.", "auth.resetBtn": "Send link",
+  "auth.resetSent": "If an account exists for this email, the link is on its way. Check your inbox and spam folder.", "auth.newTitle": "Set a new password", "auth.newPass": "New password", "auth.newDone": "Password updated",
+  "auth.samePass": "The new password must differ from the old one.", "auth.linkExpired": "This link has expired. Request a new one.", "auth.passHint": "At least 8 characters.", "demo.bar": "You are in the demo account. Names and results are samples; change anything you like.",
+  "demo.barCta": "Open a free account", "nav.waitlist": "Pilot application", "home.featEyebrow": "Features", "ai.off": "AI is switched off in the demo. In your own account it writes questions from a topic or file in seconds. Here you can write them by hand.",
+  "ai.noKey": "The AI service is unavailable right now. Please contact us.", "ai.cloudOnly": "PDF and image files work only in a real account.", "profile.localText": "Demo account: data stays in this browser only. To try the student view, open a second tab in the same browser.", "profile.cloudText": "Data is stored on an encrypted server in the European Union (Frankfurt). Students join with their ID from any device.",
+  "mode.cloud": "In sync on every device", "home.title": "Know who understood and who fell behind, before the lesson ends.", "home.ctaDemo": "See the demo",
+});
+Object.assign(I18N.tr, {
+  "exp.title": "Verilerimi indir", "exp.text": "Öğrenciler, sonuçlar ve ödeme kayıtları Excel’de açılan tablolar olarak, testler ayrı dosyada.", "exp.btn": "İndir (.zip)", "exp.done": "Dosya hazır", "report.correct": "Doğru", "report.total": "Soru sayısı",
+  "auth.forgot": "Şifrenizi mi unuttunuz?", "auth.resetTitle": "Şifreyi yenileyin", "auth.resetLead": "E-postanızı yazın, yeni şifre belirlemeniz için bağlantı gönderelim.", "auth.resetBtn": "Bağlantı gönder",
+  "auth.resetSent": "Bu e-postayla bir hesap varsa bağlantı gönderildi. Gelen kutunuzu ve spam klasörünü kontrol edin.", "auth.newTitle": "Yeni şifre belirleyin", "auth.newPass": "Yeni şifre", "auth.newDone": "Şifre güncellendi",
+  "auth.samePass": "Yeni şifre eskisinden farklı olmalı.", "auth.linkExpired": "Bağlantının süresi dolmuş. Yenisini isteyin.", "auth.passHint": "En az 8 karakter.", "demo.bar": "Demo hesaptasınız. İsimler ve sonuçlar örnektir, istediğinizi değiştirebilirsiniz.",
+  "demo.barCta": "Ücretsiz hesap aç", "nav.waitlist": "Pilot başvurusu", "home.featEyebrow": "Özellikler", "ai.off": "Demo hesapta yapay zekâ kapalıdır. Kendi hesabınızda konu veya dosyadan birkaç saniyede soru üretir. Burada soruları elle yazabilirsiniz.",
+  "ai.noKey": "Yapay zekâ hizmeti şu an kullanılamıyor. Bize yazın.", "ai.cloudOnly": "PDF ve görsel dosyalar yalnızca gerçek hesapta çalışır.", "profile.localText": "Demo hesap: veriler yalnızca bu tarayıcıda tutulur. Öğrenci görünümünü denemek için aynı tarayıcıda ikinci bir sekme açın.", "profile.cloudText": "Veriler Avrupa Birliği’nde (Frankfurt) şifreli sunucuda saklanır. Öğrenciler her cihazdan ID ile katılır.",
+  "mode.cloud": "Tüm cihazlarda eşzamanlı", "home.title": "Kim anladı, kim geride kaldı: ders bitmeden bilin.", "home.loopEyebrow": "Aydınlık Döngü", "home.ctaDemo": "Demoyu görün",
+});
+Object.assign(I18N.ru, {
+  "exp.title": "Скачать мои данные", "exp.text": "Ученики, результаты и записи об оплате в таблицах для Excel, тесты отдельным файлом.", "exp.btn": "Скачать (.zip)", "exp.done": "Файл готов", "report.correct": "Верно", "report.total": "Вопросов",
+  "auth.forgot": "Забыли пароль?", "auth.resetTitle": "Восстановление пароля", "auth.resetLead": "Укажите почту, и мы пришлём ссылку для нового пароля.", "auth.resetBtn": "Отправить ссылку",
+  "auth.resetSent": "Если аккаунт с этой почтой есть, ссылка отправлена. Проверьте входящие и спам.", "auth.newTitle": "Новый пароль", "auth.newPass": "Новый пароль", "auth.newDone": "Пароль обновлён",
+  "auth.samePass": "Новый пароль должен отличаться от старого.", "auth.linkExpired": "Срок ссылки истёк. Запросите новую.", "auth.passHint": "Не менее 8 символов.", "demo.bar": "Вы в демо-аккаунте. Имена и результаты условные, можно менять всё.",
+  "demo.barCta": "Открыть бесплатный аккаунт", "nav.waitlist": "Заявка на пилот", "home.featEyebrow": "Возможности", "ai.off": "В демо ИИ отключён. В своём аккаунте он за секунды создаёт вопросы по теме или файлу. Здесь вопросы можно написать вручную.",
+  "ai.noKey": "Сервис ИИ сейчас недоступен. Напишите нам.", "ai.cloudOnly": "PDF и изображения работают только в реальном аккаунте.", "profile.localText": "Демо-аккаунт: данные хранятся только в этом браузере. Чтобы увидеть экран ученика, откройте вторую вкладку в этом же браузере.", "profile.cloudText": "Данные хранятся на зашифрованном сервере в ЕС (Франкфурт). Ученики входят по ID с любого устройства.",
+  "mode.cloud": "Синхронно на всех устройствах", "home.title": "Кто понял, а кто отстал: узнайте до конца урока.", "home.loopEyebrow": "Светлый цикл", "home.ctaDemo": "Посмотреть демо",
+});
+Object.assign(I18N.ar, {
+  "exp.title": "تنزيل بياناتي", "exp.text": "الطلاب والنتائج وسجلات الدفع في جداول تُفتح في Excel، والاختبارات في ملف مستقل.", "exp.btn": "تنزيل (.zip)", "exp.done": "الملف جاهز", "report.correct": "صحيح", "report.total": "عدد الأسئلة",
+  "paper.badge": "ورقي", "paper.title": "اختبار ورقي (مسح ضوئي أو صورة)", "paper.printBtn": "طباعة الأوراق", "paper.lead": "اطبع ورقة إجابة بمعرّف لكل طالب. بعد الاختبار صوّر الأوراق أو امسحها ضوئيًا وارفعها هنا: يقرأ الذكاء الاصطناعي المعرّف والخيارات المحددة، وأنت تراجع وتؤكد.",
+  "paper.upload": "رفع صور أو PDF (يمكن رفع عدة ملفات)", "paper.reading": "جارٍ القراءة… {a}/{b}", "paper.someFailed": "تعذّرت قراءة {n} من الملفات. التقط صورة أوضح وارفعها مجددًا.", "paper.readId": "المعرّف المقروء",
+  "paper.pickStudent": "اختر الطالب", "paper.saved": "تم الحفظ", "paper.willReplace": "يستبدل النتيجة السابقة", "paper.checkMarked": "قارن الخانات الصفراء بالورقة.",
+  "paper.confirm": "تأكيد وحفظ", "paper.confirmAll": "تأكيد الكل", "paper.note": "الذكاء الاصطناعي يقترح فقط: لا تُحفظ الدرجة إلا بعد تأكيدك، وتُحسب على الخادم. قُصّ شريط الاسم في الأعلى أو اطوِه قبل المسح.", "paper.savedScore": "محفوظ: {s}",
+  "paper.savedN": "تم حفظ {n} من الأوراق", "paper.printTitle": "أوراق الإجابة", "paper.printLead": "أوراق لعدد {n} من الطلاب. تُطبع كل ورقة في صفحة مستقلة.", "paper.withNames": "طباعة الأسماء",
+  "paper.print": "طباعة", "paper.name": "الاسم", "paper.cutNote": "قُصّ هذا الشريط أو اطوِه قبل المسح", "paper.date": "التاريخ",
+  "paper.rule": "املأ دائرة واحدة فقط لكل سؤال. إذا غيّرت رأيك فأخبر المعلّم. لا تكتب على المعرّف أو رمز QR.", "tnav.levels": "توزيع المستويات", "grp.title": "التوزيع التلقائي", "grp.lead": "تُجمع نتائج مجموعة أو أكثر، ويُوزَّع الطلاب حسب المستوى، وتُعدّ قائمة للدرس الإضافي.",
+  "grp.groups": "المجموعات (اختر عدة مجموعات لدمجها)", "grp.students": "طلاب", "grp.period": "الفترة", "grp.all": "كل النتائج",
+  "grp.d7": "آخر 7 أيام", "grp.d30": "آخر 30 يومًا", "grp.d90": "آخر 90 يومًا", "grp.top": "متفوق",
+  "grp.ok": "ضمن الهدف", "grp.support": "يحتاج إلى دعم", "grp.extra": "يلزم درس إضافي", "grp.none": "لا نتائج",
+  "grp.extraList": "قائمة الدرس الإضافي", "grp.extraText": "الطلاب الذين يقل متوسطهم عن {n}% (الاختبارات الإلكترونية والورقية والامتحانات معًا).", "grp.avg": "المتوسط", "grp.tests": "اختبارات",
+  "grp.copy": "نسخ القائمة", "grp.plan": "التخطيط لدرس إضافي", "grp.noneExtra": "الجميع ضمن الهدف، لا حاجة إلى درس إضافي.", "grp.noData": "لا توجد نتائج لهذا الاختيار بعد.",
+  "grp.weak": "أكثر الأسئلة خطأً", "grp.all2": "كل الطلاب", "grp.level": "المستوى", "grp.planTitle": "درس إضافي: الموضوعات الضعيفة",
+  "grp.planMaterial": "في الدرس الإضافي أعد شرح موضوعات هذه الأسئلة (النسبة = حصة الإجابات الصحيحة، ثم الجواب الصحيح):", "tnav.materials": "مكتبة المواد", "mat.title": "مكتبة المواد", "mat.lead": "ارفع مواد دروسك مرة واحدة واستخدمها في أي درس أو اختبار. الملفات ظاهرة لك وحدك.",
+  "mat.new": "مادة جديدة", "mat.fTitle": "العنوان", "mat.fTopic": "الموضوع (اختياري)", "mat.fText": "أو الصق النص",
+  "mat.save": "إضافة إلى المكتبة", "mat.saved": "أُضيفت المادة إلى المكتبة", "mat.list": "موادي", "mat.use": "استخدام في التخطيط",
+  "mat.emptyTitle": "المكتبة فارغة", "mat.emptyText": "ارفع مادتك الأولى من الأعلى.", "mat.needTitle": "اكتب عنوانًا.", "mat.needFile": "اختر ملفًا أو الصق نصًا.",
+  "mat.tooBig": "الملف كبير جدًا (الحد الأقصى 10 MB).", "mat.pick": "اختيار من المكتبة", "mat.pickEmpty": "لا توجد مواد في المكتبة بعد.", "mat.tip1": "تُحفظ ملفات PDF والصور كما هي، ويقرؤها الذكاء الاصطناعي مباشرة (حتى 6 MB).",
+  "mat.tip2": "يُستخرج النص من ملفات DOCX وPPTX وXLSX وDOC وRTF والملفات النصية ويُحفظ.", "mat.tip3": "تُحفظ الملفات في مجلدك الخاص، ولا يمكن للمعلّمين الآخرين رؤيتها.", "class.title": "رابط النتائج العامة", "class.text": "النتائج العامة للدرس دون أسماء الطلاب: الحضور ونسبة الفهم ونسبة الإجابات الصحيحة لكل سؤال. يمكنك إلغاء الرابط في أي وقت.",
+  "class.make": "إنشاء رابط", "class.copy": "نسخ الرابط", "class.revoke": "إلغاء الرابط", "class.made": "أُنشئ رابط النتائج العامة",
+  "class.revoked": "أُلغي الرابط", "class.eyebrow": "نظرة عامة على نتائج الدرس", "class.bands": "توزيع الدرجات (الإجابات)", "class.privacy": "لا تظهر أسماء الطلاب في هذه الصفحة، بل الأرقام العامة فقط.",
+  "tnav.plan": "تخطيط الدرس", "plan.title": "تخطيط الدرس", "plan.lead": "قبل الدرس ارفع مادتك وحدد المدة. يقسم الذكاء الاصطناعي الدرس إلى أجزاء ويكتب أسئلة تحقق لكل جزء ويوزعها بالتساوي على وقت الدرس.", "plan.fTitle": "عنوان الدرس",
+  "plan.fTitlePh": "مثال: البناء الضوئي", "plan.fTopic": "الموضوع / ملاحظات (اختياري)", "plan.duration": "مدة الدرس", "plan.hours": "س",
+  "plan.minutes": "د", "plan.parts": "عدد الأجزاء", "plan.auto": "تلقائي", "plan.perPart": "عدد الأسئلة لكل جزء",
+  "plan.generate": "إنشاء الخطة والأسئلة", "plan.busy": "جارٍ التخطيط…", "plan.result": "خطتك", "plan.part": "الجزء {n}",
+  "plan.range": "الدقيقة {a}–{b}", "plan.checkAt": "التحقق في الدقيقة {m}", "plan.when": "وقت الدرس (اختياري)", "plan.save": "حفظ كدرس",
+  "plan.saved": "أُنشئ الدرس و{n} من اختبارات التحقق", "plan.needInput": "اكتب عنوان الدرس أو موضوعه، أو أضف مادة.", "plan.badDuration": "يجب أن تكون المدة بين 10 دقائق و8 ساعات.", "plan.partEmpty": "يحتاج كل جزء إلى سؤال واحد على الأقل (الجزء {n} فارغ).",
+  "plan.regen": "إعادة الإنشاء", "plan.discard": "تجاهل الخطة", "plan.total": "{parts} أجزاء · {q} أسئلة · {d} د", "plan.howTitle": "كيف يعمل؟",
+  "plan.how1": "المادة: PDF أو DOCX أو PPTX أو صورة أو نص.", "plan.how2": "يقسم الذكاء الاصطناعي المادة إلى أجزاء متساوية بترتيب منطقي.", "plan.how3": "في نهاية كل جزء تُفتح أسئلته تلقائيًا في الدرس المباشر.", "open.question": "سؤال مفتوح",
+  "open.badge": "إجابة كتابية", "open.add": "إضافة سؤال مفتوح", "open.model": "الإجابة النموذجية", "open.modelPh": "النقاط الأساسية للإجابة الصحيحة (يقارن الذكاء الاصطناعي بها)",
+  "open.points": "الدرجات", "open.pts": "د.", "open.hint": "يكتب الطالب الإجابة. يقترح الذكاء الاصطناعي درجات مقارنةً بالإجابة النموذجية، والقرار النهائي لك. الاختبارات ذات الأسئلة المفتوحة تعمل في الامتحانات فقط.", "open.lessonNote": "لا تظهر الاختبارات ذات الأسئلة المفتوحة كنقاط تحقق أثناء الدرس، استخدمها كامتحانات.",
+  "open.answerPh": "اكتب إجابتك هنا…", "open.pendingStudent": "يراجع المعلّم {n} من إجاباتك الكتابية، والدرجة ليست نهائية.", "open.got": "الدرجات: {a} / {b}", "open.waiting": "المعلّم يراجع",
+  "open.title": "تصحيح الإجابات المفتوحة", "open.pendingN": "لم تُصحَّح: {n}", "open.lead": "اقرأ كل إجابة واختر الدرجة. يقترح «اقتراح الذكاء الاصطناعي» درجة وتعليقًا قصيرًا مقارنةً بالإجابة النموذجية (لا تُرسل أسماء الطلاب). لا تُحفظ الدرجات إلا بعد «تأكيد».", "open.aiSuggest": "اقتراح الذكاء الاصطناعي",
+  "open.aiDone": "الاقتراحات جاهزة، راجعها وأكّدها.", "open.confirm": "تأكيد", "open.none": "لا توجد إجابات مفتوحة بعد.", "open.pendingBadge": "قيد المراجعة",
+  "open.graded": "تم التصحيح", "open.answerBox": "الإجابة:", "tnav.payments": "المدفوعات", "tnav.center": "المركز",
+  "pay.title": "مدفوعات الطلاب", "pay.lead": "تابع المدفوعات الشهرية: من دفع ومن عليه مستحقات، وجهّز نص التذكير.", "pay.trackOnly": "للمتابعة فقط", "pay.trackOnlyText": "لا تستلم EdubbaX الأموال ولا ترسلها، هذا سجل فقط. استخدم بيانات تجريبية خلال الفترة التجريبية.",
+  "pay.month": "الشهر", "pay.allGroups": "كل المجموعات", "pay.default": "المبلغ الشهري", "pay.create": "إنشاء مستحقات {m}",
+  "pay.needAmount": "أدخل المبلغ.", "pay.nothingNew": "لكل طالب سجل لهذا الشهر بالفعل.", "pay.created": "أُنشئت سجلات لعدد {n} من الطلاب", "pay.dueN": "عليهم مستحقات",
+  "pay.paidN": "دفعوا", "pay.rate": "نسبة التحصيل", "pay.totalDue": "إجمالي المستحقات", "pay.allMonths": "كل الأشهر",
+  "pay.amount": "المبلغ", "pay.status": "الحالة", "pay.note": "ملاحظة", "pay.paid": "مدفوع",
+  "pay.due": "مستحق", "pay.markPaid": "→ مدفوع", "pay.add": "إضافة سجل", "pay.reminder": "نسخ نص التذكير",
+  "pay.copyAll": "نسخ {n} من التذكيرات", "pay.reminderNote": "يُنسخ نص التذكير وترسله بنفسك عبر واتساب أو رسالة قصيرة أو البريد. لا ترسل EdubbaX رسائل لأي أحد.", "pay.reminderTpl": "ولي الأمر الكريم، لم يُسجَّل بعد دفع رسوم {name} عن {month} ({amount}). لأي استفسار يُرجى التواصل معي. مع التحية، {teacher}", "center.title": "المركز",
+  "center.lead": "حساب مشترك لمركز تعليمي أو مدرسة: عدة معلّمين ولوحة إدارة وخطة واحدة.", "center.create": "إنشاء مركز", "center.createText": "تصبح مدير المركز وتضيف المعلّمين برمز دعوة.", "center.name": "اسم المركز",
+  "center.namePh": "مثال: مركز المعرفة التعليمي", "center.createBtn": "إنشاء المركز", "center.join": "الانضمام إلى مركز", "center.joinText": "أدخل رمز الدعوة الذي تلقيته من مدير المركز.",
+  "center.code": "رمز الدعوة", "center.joinBtn": "انضمام", "center.needName": "أدخل اسم المركز.", "center.needCode": "أدخل رمز الدعوة.",
+  "center.created": "أُنشئ المركز", "center.joined": "انضممت إلى المركز", "center.left": "غادرت المركز", "center.codeChanged": "أُنشئ رمز دعوة جديد، والرمز القديم لم يعد يعمل",
+  "center.errCode": "رمز الدعوة غير صحيح.", "center.errAlready": "أنت عضو في مركز بالفعل.", "center.errSeats": "لا توجد مقاعد متبقية في المركز (حد الخطة).", "center.errLastAdmin": "أنت المدير الوحيد: عيّن معلّمًا آخر مديرًا أولًا.",
+  "center.errAdmin": "هذا الإجراء للمدير فقط.", "center.roleAdmin": "مدير", "center.roleTeacher": "معلّم", "center.role": "الدور",
+  "center.you": "أنت", "center.leave": "مغادرة المركز", "center.invite": "دعوة المعلّمين", "center.inviteText": "أرسل هذا الرمز إلى المعلّمين ليدخلوه في «المركز ← الانضمام إلى مركز».",
+  "center.newCode": "رمز جديد", "center.members": "المعلّمون", "center.privacy": "يرى المدير الأرقام العامة فقط، وتبقى أسماء الطلاب وإجاباتهم وتفاصيل المدفوعات لدى المعلّم.", "center.plan": "الخطة ورصيد الذكاء الاصطناعي",
+  "center.seats": "المقاعد", "center.credits": "طلبات الذكاء الاصطناعي", "center.thisMonth": "هذا الشهر", "center.validUntil": "صالح حتى",
+  "center.planNote": "يحدد فريق EdubbaX الخطة والرصيد. الدفع الإلكتروني غير متصل بعد.", "cplan.pilot": "تجريبية", "cplan.basic": "أساسية", "cplan.pro": "احترافية",
+  "center.panel": "لوحة المركز", "center.lastDays": "آخر {n} يومًا", "center.teachers": "المعلّمون", "center.students": "الطلاب",
+  "center.lessons": "الدروس", "center.understanding": "الفهم الأول", "center.due": "المستحقات", "center.dueN": "{n} من السجلات",
+  "center.teacher": "المعلّم", "center.rating": "التقييم", "center.fewData": "بيانات قليلة", "center.method": "طريقة التقييم",
+  "center.notApproved": "مقترح، غير معتمد", "center.methodText": "التقييم من 0 إلى 100: نسبة الفهم في القياس الأول، متوسط درجات الاختبارات، الحضور، النشاط (10 دروس في الفترة = 100)، وMLI (بلوغ الهدف بعد إعادة الشرح لكل درس). لا تُحسب المؤشرات الفارغة.", "center.methodNote": "يمكنك تغيير الأوزان (في هذا المتصفح فقط). اتفق على الطريقة مع المعلّمين ومختص متابعة التعليم قبل استخدامها، والتقييمات بأقل من 3 دروس غير موثوقة.", "center.w_understanding": "الفهم (%)",
+  "center.w_score": "متوسط الدرجات (%)", "center.w_attendance": "الحضور (%)", "center.w_activity": "النشاط (%)", "center.w_mli": "MLI (%)",
+  "ai.busyModel": "الذكاء الاصطناعي مشغول الآن. حاول بعد دقيقة.", "ai.noKey": "خدمة الذكاء الاصطناعي غير متاحة الآن. راسلنا من فضلك.", "ai.badType": "نوع الملف غير مدعوم.", "ai.readFail": "تعذّرت قراءة الملف.",
+  "ai.attached": "ملف مرفق", "ai.remove": "إزالة", "ai.cloudOnly": "ملفات PDF والصور تعمل في الحساب الحقيقي فقط.", "auth.forgot": "هل نسيت كلمة المرور؟",
+  "auth.resetTitle": "استعادة كلمة المرور", "auth.resetLead": "اكتب بريدك الإلكتروني وسنرسل رابطًا لتعيين كلمة مرور جديدة.", "auth.resetBtn": "إرسال الرابط", "auth.resetSent": "إذا كان هناك حساب بهذا البريد فقد أُرسل الرابط. تحقق من البريد الوارد والرسائل غير المرغوبة.",
+  "auth.newTitle": "تعيين كلمة مرور جديدة", "auth.newPass": "كلمة المرور الجديدة", "auth.newDone": "تم تحديث كلمة المرور", "auth.samePass": "يجب أن تختلف كلمة المرور الجديدة عن القديمة.",
+  "auth.linkExpired": "انتهت صلاحية الرابط. اطلب رابطًا جديدًا.", "auth.passHint": "8 أحرف على الأقل.", "demo.bar": "أنت في الحساب التجريبي. الأسماء والنتائج أمثلة، ويمكنك تغيير ما تشاء.", "demo.barCta": "افتح حسابًا مجانيًا",
+  "nav.waitlist": "طلب المشاركة التجريبية", "home.featEyebrow": "الميزات", "ai.off": "الذكاء الاصطناعي متوقف في الحساب التجريبي. في حسابك ينشئ أسئلة من موضوع أو ملف خلال ثوانٍ. يمكنك هنا كتابة الأسئلة يدويًا.", "profile.localText": "حساب تجريبي: تبقى البيانات في هذا المتصفح فقط. لتجربة واجهة الطالب افتح علامة تبويب ثانية في المتصفح نفسه.",
+  "profile.cloudText": "تُحفظ البيانات على خادم مشفّر في الاتحاد الأوروبي (فرانكفورت). ينضم الطلاب بمعرّفهم من أي جهاز.", "mode.cloud": "متزامن على كل الأجهزة",
+});
+Object.assign(I18N.zh, {
+  "exp.title": "下载我的数据", "exp.text": "学生、成绩和缴费记录为可用 Excel 打开的表格，测验另存为单独文件。", "exp.btn": "下载 (.zip)", "exp.done": "文件已就绪", "report.correct": "答对", "report.total": "题数",
+  "paper.badge": "纸质", "paper.title": "纸质测验（扫描或拍照）", "paper.printBtn": "打印答题纸", "paper.lead": "为每位学生打印带 ID 的答题纸。测验后拍照或扫描并在此上传：AI 读取 ID 和所选选项，由你核对并确认。",
+  "paper.upload": "上传照片或 PDF（可多选）", "paper.reading": "正在读取… {a}/{b}", "paper.someFailed": "有 {n} 个文件无法读取。请拍得更清晰后重新上传。", "paper.readId": "读取到的 ID",
+  "paper.pickStudent": "选择学生", "paper.saved": "已保存", "paper.willReplace": "将替换之前的成绩", "paper.checkMarked": "请将黄色方框与答题纸核对。",
+  "paper.confirm": "确认并保存", "paper.confirmAll": "全部确认", "paper.note": "AI 只提供建议：只有你确认后才会保存成绩，分数由服务器计算。扫描前请剪掉或折起顶部的姓名条。", "paper.savedScore": "已保存：{s}",
+  "paper.savedN": "已保存 {n} 张答题纸", "paper.printTitle": "答题纸", "paper.printLead": "共 {n} 位学生的答题纸，每张单独打印一页。", "paper.withNames": "打印姓名",
+  "paper.print": "打印", "paper.name": "姓名", "paper.cutNote": "扫描前剪掉或折起此条", "paper.date": "日期",
+  "paper.rule": "每题只涂满一个圆圈。如需更改请告诉老师。请勿在 ID 或二维码上书写。", "tnav.levels": "分组", "grp.title": "自动分组", "grp.lead": "合并一个或多个班级的成绩，按水平划分学生，并生成补课名单。",
+  "grp.groups": "班级（可多选合并）", "grp.students": "名学生", "grp.period": "时间段", "grp.all": "全部成绩",
+  "grp.d7": "最近 7 天", "grp.d30": "最近 30 天", "grp.d90": "最近 90 天", "grp.top": "优秀",
+  "grp.ok": "达标", "grp.support": "需要支持", "grp.extra": "需要补课", "grp.none": "暂无成绩",
+  "grp.extraList": "补课名单", "grp.extraText": "平均分低于 {n}% 的学生（线上、纸质测验与考试合计）。", "grp.avg": "平均分", "grp.tests": "次测验",
+  "grp.copy": "复制名单", "grp.plan": "安排补课", "grp.noneExtra": "所有学生均已达标，无需补课。", "grp.noData": "当前选择暂无成绩。",
+  "grp.weak": "错误最多的题目", "grp.all2": "全部学生", "grp.level": "水平", "grp.planTitle": "补课：薄弱知识点",
+  "grp.planMaterial": "补课时请重新讲解以下题目的知识点（百分比 = 答对比例，其后为正确答案）：", "tnav.materials": "资料库", "mat.title": "资料库", "mat.lead": "课程资料只需上传一次，即可用于任何课程或测验。文件仅你可见。",
+  "mat.new": "新资料", "mat.fTitle": "标题", "mat.fTopic": "主题（可选）", "mat.fText": "或粘贴文本",
+  "mat.save": "添加到资料库", "mat.saved": "资料已添加", "mat.list": "我的资料", "mat.use": "用于备课",
+  "mat.emptyTitle": "资料库为空", "mat.emptyText": "请在上方上传第一份资料。", "mat.needTitle": "请填写标题。", "mat.needFile": "请选择文件或粘贴文本。",
+  "mat.tooBig": "文件过大（最大 10 MB）。", "mat.pick": "从资料库选择", "mat.pickEmpty": "资料库中还没有资料。", "mat.tip1": "PDF 和图片按原样保存，AI 可直接读取（最大 6 MB）。",
+  "mat.tip2": "DOCX、PPTX、XLSX、DOC、RTF 和文本文件会提取文字后保存。", "mat.tip3": "文件保存在你的私人文件夹中，其他老师无法查看。", "class.title": "总体成绩链接", "class.text": "不含学生姓名的课程总体成绩：出勤、理解率、每题正确率。你可随时撤销链接。",
+  "class.make": "创建链接", "class.copy": "复制链接", "class.revoke": "撤销链接", "class.made": "已创建总体成绩链接",
+  "class.revoked": "链接已撤销", "class.eyebrow": "课程成绩概览", "class.bands": "分数分布（作答）", "class.privacy": "本页不显示学生姓名，仅显示总体数据。",
+  "tnav.plan": "备课", "plan.title": "备课", "plan.lead": "课前上传资料并设置时长。AI 会将课程分成若干部分，为每部分编写检测题，并均匀分布在课堂时间内。", "plan.fTitle": "课程标题",
+  "plan.fTitlePh": "例如：光合作用", "plan.fTopic": "主题 / 备注（可选）", "plan.duration": "课程时长", "plan.hours": "小时",
+  "plan.minutes": "分钟", "plan.parts": "部分数量", "plan.auto": "自动", "plan.perPart": "每部分题数",
+  "plan.generate": "生成计划和题目", "plan.busy": "正在规划…", "plan.result": "你的计划", "plan.part": "第 {n} 部分",
+  "plan.range": "{a}–{b} 分钟", "plan.checkAt": "第 {m} 分钟检测", "plan.when": "上课时间（可选）", "plan.save": "保存为课程",
+  "plan.saved": "已创建课程和 {n} 个检测测验", "plan.needInput": "请填写课程标题或主题，或添加资料。", "plan.badDuration": "时长须在 10 分钟到 8 小时之间。", "plan.partEmpty": "每部分至少需要 1 道题（第 {n} 部分为空）。",
+  "plan.regen": "重新生成", "plan.discard": "放弃计划", "plan.total": "{parts} 部分 · {q} 题 · {d} 分钟", "plan.howTitle": "使用方法",
+  "plan.how1": "资料：PDF、DOCX、PPTX、图片或文本。", "plan.how2": "AI 按逻辑顺序将资料平均分段。", "plan.how3": "每部分结束时，相应题目会在直播课中自动打开。", "open.question": "开放题",
+  "open.badge": "书面作答", "open.add": "添加开放题", "open.model": "参考答案", "open.modelPh": "正确答案的要点（AI 将据此比对）",
+  "open.points": "分值", "open.pts": "分", "open.hint": "学生书写答案。AI 根据参考答案建议分数，最终由你决定。含开放题的测验仅可用于考试。", "open.lessonNote": "含开放题的测验不会作为课堂检测点显示，请作为考试使用。",
+  "open.answerPh": "在此填写答案…", "open.pendingStudent": "老师正在批改你的 {n} 道书面题，分数尚未最终确定。", "open.got": "得分：{a} / {b}", "open.waiting": "老师批改中",
+  "open.title": "批改开放题", "open.pendingN": "未批改：{n}", "open.lead": "阅读每个答案并选择分数。“AI 建议”会对照参考答案给出分数和简短评语（不会发送学生姓名）。只有点击“确认”才会保存分数。", "open.aiSuggest": "AI 建议",
+  "open.aiDone": "AI 建议已就绪，请核对并确认。", "open.confirm": "确认", "open.none": "还没有开放题答案。", "open.pendingBadge": "批改中",
+  "open.graded": "已批改", "open.answerBox": "答案：", "tnav.payments": "缴费", "tnav.center": "中心",
+  "pay.title": "学生缴费", "pay.lead": "跟踪每月缴费：谁已缴、谁欠费，并准备提醒文字。", "pay.trackOnly": "仅作记录", "pay.trackOnlyText": "EdubbaX 不收取也不转账，此处仅作记录。试点期间请仅使用测试数据。",
+  "pay.month": "月份", "pay.allGroups": "所有班级", "pay.default": "每月金额", "pay.create": "创建 {m} 的应缴记录",
+  "pay.needAmount": "请输入金额。", "pay.nothingNew": "本月每位学生都已有记录。", "pay.created": "已为 {n} 名学生创建记录", "pay.dueN": "欠费",
+  "pay.paidN": "已缴", "pay.rate": "收缴率", "pay.totalDue": "欠费总额", "pay.allMonths": "所有月份",
+  "pay.amount": "金额", "pay.status": "状态", "pay.note": "备注", "pay.paid": "已缴",
+  "pay.due": "待缴", "pay.markPaid": "→ 已缴", "pay.add": "添加记录", "pay.reminder": "复制提醒文字",
+  "pay.copyAll": "复制 {n} 条提醒", "pay.reminderNote": "提醒文字已复制，由你自行通过 WhatsApp、短信或邮件发送。EdubbaX 不会向任何人发送消息。", "pay.reminderTpl": "尊敬的家长，{name} {month} 的费用（{amount}）尚未登记。如有疑问请与我联系。此致，{teacher}", "center.title": "中心",
+  "center.lead": "培训中心或学校的共享账号：多位老师、一个管理面板、一个方案。", "center.create": "创建中心", "center.createText": "你将成为中心管理员，并通过邀请码添加老师。", "center.name": "中心名称",
+  "center.namePh": "例如：知识培训中心", "center.createBtn": "创建中心", "center.join": "加入中心", "center.joinText": "请输入中心管理员提供的邀请码。",
+  "center.code": "邀请码", "center.joinBtn": "加入", "center.needName": "请输入中心名称。", "center.needCode": "请输入邀请码。",
+  "center.created": "中心已创建", "center.joined": "你已加入中心", "center.left": "你已离开中心", "center.codeChanged": "已创建新邀请码，旧邀请码失效",
+  "center.errCode": "邀请码错误。", "center.errAlready": "你已是某个中心的成员。", "center.errSeats": "该中心已无空余名额（方案上限）。", "center.errLastAdmin": "你是唯一的管理员：请先将另一位老师设为管理员。",
+  "center.errAdmin": "仅管理员可执行此操作。", "center.roleAdmin": "管理员", "center.roleTeacher": "老师", "center.role": "角色",
+  "center.you": "你", "center.leave": "离开中心", "center.invite": "邀请老师", "center.inviteText": "将此代码发给老师，他们在“中心 → 加入中心”中输入。",
+  "center.newCode": "新代码", "center.members": "老师", "center.privacy": "管理员只能看到总体数据；学生姓名、答案和缴费明细仅老师可见。", "center.plan": "方案和 AI 额度",
+  "center.seats": "名额", "center.credits": "AI 请求", "center.thisMonth": "本月", "center.validUntil": "有效期至",
+  "center.planNote": "方案和额度由 EdubbaX 团队设置。在线支付尚未接入。", "cplan.pilot": "试点", "cplan.basic": "基础", "cplan.pro": "专业",
+  "center.panel": "中心面板", "center.lastDays": "最近 {n} 天", "center.teachers": "老师", "center.students": "学生",
+  "center.lessons": "课程", "center.understanding": "首次理解率", "center.due": "欠费", "center.dueN": "{n} 条记录",
+  "center.teacher": "老师", "center.rating": "评分", "center.fewData": "数据较少", "center.method": "评分方法",
+  "center.notApproved": "建议方案，尚未批准", "center.methodText": "评分 0–100：首次检测理解率、测验平均分、出勤、活跃度（该时段 10 节课 = 100）和 MLI（重讲后达标，按每节课计）。空缺指标不计入。", "center.methodNote": "你可以调整权重（仅限此浏览器）。使用前请与老师和教学监测专员确认方法；少于 3 节课的评分不可靠。", "center.w_understanding": "理解率（%）",
+  "center.w_score": "平均分（%）", "center.w_attendance": "出勤（%）", "center.w_activity": "活跃度（%）", "center.w_mli": "MLI（%）",
+  "ai.busyModel": "AI 当前繁忙，请一分钟后重试。", "ai.noKey": "AI 服务暂不可用，请联系我们。", "ai.badType": "不支持此文件类型。", "ai.readFail": "无法读取文件。",
+  "ai.attached": "已附文件", "ai.remove": "移除", "ai.cloudOnly": "PDF 和图片文件仅在正式账号中可用。", "auth.forgot": "忘记密码？",
+  "auth.resetTitle": "重置密码", "auth.resetLead": "输入邮箱，我们会发送设置新密码的链接。", "auth.resetBtn": "发送链接", "auth.resetSent": "如果该邮箱已注册，链接已发出。请查看收件箱和垃圾邮件。",
+  "auth.newTitle": "设置新密码", "auth.newPass": "新密码", "auth.newDone": "密码已更新", "auth.samePass": "新密码必须与旧密码不同。",
+  "auth.linkExpired": "链接已过期，请重新获取。", "auth.passHint": "至少 8 个字符。", "demo.bar": "你正在使用演示账号。姓名和成绩均为示例，可随意修改。", "demo.barCta": "免费开通账号",
+  "nav.waitlist": "申请试点", "home.featEyebrow": "功能", "ai.off": "演示账号中 AI 已关闭。在你自己的账号里，它能在几秒内根据主题或文件出题。此处可手动编写题目。", "profile.localText": "演示账号：数据仅保存在此浏览器中。要体验学生界面，请在同一浏览器中打开第二个标签页。",
+  "profile.cloudText": "数据保存在欧盟（法兰克福）的加密服务器上。学生可在任何设备上用 ID 加入。", "mode.cloud": "所有设备同步",
+});
+
 /* ---- data.js ---- */
 /* =========================================================================
    EdubbaX — data layer
@@ -2748,17 +2926,34 @@ class SupabaseBackend {
     if (error) throw new AppError(/confirm/i.test(error.message) ? "confirm_email" : "bad_credentials", error.message);
     return this.session();
   }
+  async requestPasswordReset(email) {
+    const { error } = await this.sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/" });
+    if (error) throw new AppError(error.status === 429 || /rate limit|security purposes/i.test(error.message) ? "email_rate" : "server", error.message);
+  }
+  async setPassword(password) {
+    const { error } = await this.sb.auth.updateUser({ password });
+    if (error) throw new AppError(/different from the old/i.test(error.message) ? "same_pass" : "server", error.message);
+  }
   async signOut() { await this.sb.auth.signOut(); this.user = null; this._emit(); }
   async updateProfile(patch) { const id = await this._uid(); this._chk(await this.sb.from("teachers").update(pick(patch, ["name", "subject"])).eq("id", id)); this._emit(); }
 
   async loadAll() {
     const id = await this._uid();
-    const q = (t) => this.sb.from(t).select("*");
+    // PostgREST returns at most 1000 rows per request; read page by page so older results never disappear
+    const q = async (t) => {
+      const all = [];
+      for (let from = 0; ; from += 1000) {
+        const r = await this.sb.from(t).select("*").order("id").range(from, from + 999);
+        if (r.error) return r;
+        all.push(...r.data);
+        if (r.data.length < 1000) return { data: all, error: null };
+      }
+    };
     const [teacher, groups, students, quizzes, lessons, exams, attempts] = await Promise.all([
       this.sb.from("teachers").select("*").eq("id", id).single(), q("groups"), q("students"), q("quizzes"), q("lessons"), q("exams"), q("attempts"),
     ]).then(rs => rs.map(r => this._chk(r)));
     let materials = [], payments = [];
-    try { payments = this._chk(await this.sb.from("payments").select("*")); } catch (e) { console.warn("payments", e); }
+    try { payments = this._chk(await q("payments")); } catch (e) { console.warn("payments", e); }
     try { materials = this._chk(await this.sb.from("materials").select("id,title,topic,file_name,file_path,mime,size_bytes,created_at").order("created_at", { ascending: false })); } catch (e) { console.warn("materials", e); }
     const live = lessons.filter(l => l.status === "live").map(l => l.id);
     let messages = [], presence = {};
@@ -2914,6 +3109,9 @@ function camel(v) {
    EdubbaX — UI core: state, i18n, router, rendering, shared widgets
    ========================================================================= */
 const CFG = window.EDUBBAX_CONFIG || {};
+/* ?demo=1 runs the whole app on sample data in this browser, without an account. The flag stays in the address, so reloads and copied links keep working. */
+const DEMO = new URLSearchParams(location.search).has("demo");
+function realUrl(route) { return `/?lang=${S.lang}${route ? "#" + route : ""}`; }
 const LANGS = [
   { code: "az", label: "Azərbaycan", short: "AZ" },
   { code: "tr", label: "Türkçe", short: "TR" },
@@ -2949,10 +3147,12 @@ function t(key, vars) {
 function tx(key, vars) { return esc(t(key, vars)); }
 function storeGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
 function storeSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
-function fmtDate(ms) { if (!ms) return "—"; try { return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(ms)); } catch (e) { return new Date(ms).toLocaleString(); } }
-function fmtDay(ms) { if (!ms) return "—"; try { return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" }).format(new Date(ms)); } catch (e) { return new Date(ms).toDateString(); } }
+const AZ_MON = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avq", "sen", "okt", "noy", "dek"];
+function hhmm(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function fmtDate(ms) { if (!ms) return "—"; if (S.lang === "az") { const d = new Date(ms); return `${d.getDate()} ${AZ_MON[d.getMonth()]}, ${hhmm(d)}`; } try { return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(ms)); } catch (e) { return new Date(ms).toLocaleString(); } }
+function fmtDay(ms) { if (!ms) return "—"; if (S.lang === "az") { const d = new Date(ms); return `${d.getDate()} ${AZ_MONTHS[d.getMonth()]} ${d.getFullYear()}`; } try { return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" }).format(new Date(ms)); } catch (e) { return new Date(ms).toDateString(); } }
 function locale() { return { az: "az-Latn-AZ", tr: "tr-TR", ru: "ru-RU", ar: "ar-u-nu-latn", en: "en-GB", zh: "zh-CN" }[S.lang] || "en"; }
-function num(n) { try { return new Intl.NumberFormat(locale()).format(n); } catch (e) { return String(n); } }
+function num(n) { try { return new Intl.NumberFormat(S.lang === "az" ? "tr-TR" : locale()).format(n); } catch (e) { return String(n); } }
 function pct(n) { return n == null ? "—" : S.lang === "tr" ? "%" + num(n) : num(n) + "%"; }
 function mmss(ms) { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
 function initials(name) { return String(name || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase(); }
@@ -3003,13 +3203,17 @@ const ICONS = {
 };
 function I(name, cls = "") { return `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ""}</svg>`; }
 function sparkleSvg(cls = "") { return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5c.7 5.6 2.9 7.8 8.5 8.5-5.6.7-7.8 2.9-8.5 8.5-.7-5.6-2.9-7.8-8.5-8.5 5.6-.7 7.8-2.9 8.5-8.5z"/></svg>`; }
-function logo(size = "") { return `<span class="wm ${size}" aria-label="EdubbaX"><span class="wm-e">edubba</span><span class="wm-x">X${sparkleSvg("wm-s")}</span></span>`; }
+/* Official wordmark, traced from the master logo file (same paths as assets/logo.svg and tools/logo-paths.json). */
+const LOGO_E = "M58.05 64.49L58.12 63.95L58.07 44.95C58.07 44.46 57.82 43.2 57.63 42.75C56.55 40.27 54.4 41.27 52.45 42.03L51.75 42.30C51.24 42.28 51.29 42.06 51.24 42.05C51.25 42.02 51.06 41.56 51.25 41.47L61.33 36.55C61.82 36.31 61.87 36.47 62.05 36.42C62.27 36.75 62.6 36.47 62.6 37.35L62.61 86.35C62.61 90.17 63.96 91.75 67.85 90.68L69.74 89.85L70.05 89.91C70.05 89.95 70.62 90.54 69.95 90.85L61.05 95.01C60.62 95.21 60.3 95.01 59.95 94.82C58.47 94.01 58.22 89.98 58.05 88.52C55.97 90.58 53.77 92.57 51.15 93.90C49.48 94.74 47.72 95.2 45.85 95.33C34.04 96.16 29.51 81.83 33.71 72.65C35.64 68.44 39.56 65.28 43.85 63.69C48.76 61.87 53.44 61.95 58.05 64.49ZM119.05 91.89L112.95 94.75C112.32 94.73 112.52 94.47 112.41 94.45L112.5 94.05L113.25 93.49C115.23 91.97 117.14 90.25 117.15 87.53L117.21 74.55L117.2 45.55C117.19 42.29 116.29 40.57 112.85 41.51L111.05 42.20L110.64 42.15C110.66 41.97 110.15 41.53 110.55 41.33L120.68 36.45C121.13 36.23 121.69 36.67 121.69 37.15L121.69 69.15C121.69 69.57 122.33 68.72 122.53 68.55C124.35 67.03 125.63 65.6 127.75 64.33C132.22 61.65 138.19 61.8 142.35 65.01C145.33 67.31 146.84 70.71 147.33 74.35C148.58 83.66 144.12 92.14 134.85 94.72C131.36 95.69 127.5 95.6 124.05 94.49C122.15 93.87 120.7 92.98 119.05 91.89ZM159.85 91.89L153.75 94.75L153.32 94.65L153.21 94.15C153.34 93.64 157.92 91.67 157.94 87.45L158 74.55L157.99 45.55C157.99 42.2 157.03 40.55 153.55 41.54L151.85 42.20L151.42 42.15C151.45 41.92 150.91 41.54 151.35 41.33L161.46 36.45C161.92 36.23 162.49 36.68 162.49 37.15L162.49 69.15C162.49 69.56 163.14 68.71 163.32 68.55C165.13 67.03 166.44 65.58 168.55 64.32C173.08 61.6 179.06 61.82 183.25 65.10C186.17 67.39 187.67 70.86 188.13 74.45C189.37 84.27 184.32 93.03 174.35 95.03C170.85 95.73 167.06 95.41 163.75 94.08C162.3 93.5 161.14 92.75 159.85 91.89ZM212.85 89.87C210.52 91.29 207.08 93.89 204.55 94.59C195.59 97.06 191.54 86.69 201.65 82.84L211.85 78.96L212.8 78.55C212.8 75.3 213.13 69.84 211.78 66.95C210.42 64.02 206.9 63.34 204.45 65.21C201.67 67.33 202.01 71.62 200.55 72.83C199.17 73.97 196.42 73.47 196.11 71.45C195.95 70.38 196.4 69.48 197.01 68.65C199.54 65.25 207.99 62.09 212.15 62.82C214.13 63.16 215.59 64.35 216.41 66.15C216.86 67.13 217.21 68.56 217.21 69.65L217.29 86.55C217.32 94.21 223.7 89.81 224.45 90.05C225.03 90.23 224.78 90.49 224.88 90.55L224.65 90.91L216.55 94.78C213.93 96.03 213.11 91.48 212.85 89.87ZM25.75 73.85L25.25 73.98L6.25 74.05L5.55 74.05C4.43 83.6 8.58 94.04 19.95 92.38C21.23 92.2 22.6 91.66 23.75 91.09L25.85 89.90C26.06 89.91 26.14 90.2 26.35 90.23L26.38 90.65C26.27 91.02 23.44 92.84 22.95 93.11C17.06 96.44 9.18 96.24 4.32 91.15C2.23 88.97 0.97 86.28 0.38 83.35C-1.83 72.24 7 61.65 18.45 62.87C21.22 63.17 23.46 64.2 24.94 66.65C25.87 68.18 26.59 71.55 26.08 73.25L25.75 73.85ZM99.75 95.18L99.15 94.87C98.18 94.07 97.71 91.36 97.61 90.15L97.56 88.65C97.54 88.53 97.45 88.36 97.45 88.33C95.42 90.57 93.05 92.69 90.25 93.89C85.31 95.99 79.16 95.53 77.08 89.85C76.71 88.86 76.4 87.4 76.39 86.35L76.3 71.45C76.26 64.32 71.73 67.98 71.05 67.79C70.66 67.68 70.63 67.17 70.61 67.15L79.72 62.85C80.19 62.64 80.49 62.99 80.55 62.99C80.57 63.07 80.83 63.1 80.83 63.45L80.86 83.35C80.87 88.33 82.94 92.18 88.45 91.73C90.45 91.56 92.36 90.83 94.05 89.77C95.37 88.95 96.44 87.95 97.53 86.85L97.5 71.05C97.49 68.38 96.82 66.52 93.85 67.21L92.45 67.79L92.05 67.67C92.09 67.48 91.66 67.07 91.95 66.94L100.95 62.87C101.48 62.63 101.63 62.99 101.75 63.00C101.77 63.07 102.01 63.1 102.01 63.45L102.02 86.45C102.03 94.2 108.25 89.5 109.25 89.82C109.79 89.99 109.67 90.44 109.68 90.45L99.86 95.15L99.75 95.18ZM58.11 87.15L58.12 70.15L58.1 69.55L56.65 67.81C53.29 64.24 48.45 62.92 43.85 64.91C33.76 69.27 35.72 92.17 47.55 92.51C52.02 92.64 55.1 90.13 58.11 87.15ZM20.83 72.65C20.68 68.18 19.24 64.3 14.05 64.39C8.89 64.47 6.6 68.43 5.67 72.95L20.83 72.65ZM121.73 70.65L121.71 84.65C121.7 92.01 131.83 96.35 137.55 92.37C141.62 89.53 142.33 83.72 142.22 79.15C142.08 73.46 140.27 66.43 133.75 65.27C131.51 64.87 129.46 65.21 127.45 66.23C125.31 67.32 123.48 69.02 121.73 70.65ZM162.52 70.65L162.5 84.65C162.49 91.94 172.43 96.26 178.15 92.50C182.35 89.75 183.12 83.85 183.01 79.25C182.88 73.54 181.1 66.45 174.55 65.27C172.31 64.87 170.26 65.21 168.25 66.22C166.11 67.31 164.27 69.02 162.52 70.65ZM212.79 88.65L212.75 79.74L204.15 83.13C199.21 85.07 200.57 92.8 206.55 91.88C208.17 91.63 211.33 89.59 212.79 88.65Z";
+const LOGO_X = "M233.1 16.7H243.8L263.8 46.9 284.6 16.7H295.4L269 54.85 295.4 94.7H283.4L263.6 62.9 242.7 94.7H231.9L258.4 54.9Z";
+const LOGO_S = "M263.6 0 268.9 11.25 280.2 16.55 268.9 21.85 263.6 33.1 258.3 21.85 247 16.55 258.3 11.25Z";
+function logo(size = "") { return `<svg class="wm ${size}" viewBox="0 0 295.4 95.4" role="img" aria-label="EdubbaX"><path fill="var(--lg-e)" d="${LOGO_E}"/><path fill="var(--lg-x)" d="${LOGO_X}"/><path fill="var(--lg-s)" d="${LOGO_S}"/></svg>`; }
 
 /* ---------- routing ---------- */
 const TEACHER_ROUTES = ["dash", "students", "pupil", "payments", "center", "levels", "paper", "materials", "plan", "quizzes", "quiz", "lessons", "lesson", "live", "exams", "exam", "profile"];
 function parseHash() {
   const h = (location.hash || "").replace(/^#/, "");
-  if (!h) return { route: "home", param: "" };
+  if (!h || /^(access_token|error|sb)=/.test(h)) return { route: "home", param: "" }; // e-mail links land here with auth data in the hash
   const i = h.indexOf("-");
   if (i === -1) return { route: h, param: "" };
   return { route: h.slice(0, i), param: h.slice(i + 1) };
@@ -3025,7 +3229,8 @@ function onRoute() {
   S.route = route; S.param = param;
   S.ui.confirm = null; S.ui.menu = false;
   if (route !== "quiz") S.ui.quizDraft = null;
-  if (prev !== route) { S.ui.lessonForm = false; S.ui.examForm = false; }
+  if (prev !== route) { S.ui.lessonForm = false; S.ui.examForm = false; S.ui.resetSent = false; }
+  if (DEMO && (route === "login" || route === "signup")) { location.replace(realUrl(route)); return; } // leaving the demo for a real account
   if (api && api.setPolling) api.setPolling(route === "live" || route === "exam" ? 2500 : route === "dash" || route === "lessons" || route === "exams" ? 6000 : 15000);
   render();
   window.scrollTo(0, 0);
@@ -3118,6 +3323,11 @@ const PAGE_TITLE = {
   ar: "EdubbaX — قياس الفهم أثناء الدرس",
   zh: "EdubbaX — 在课堂中衡量理解程度",
 };
+const TITLE_KEY = {
+  login: "auth.loginTitle", signup: "auth.signupTitle", reset: "auth.resetTitle", newpass: "auth.newTitle", join: "join.title", report: "report.eyebrow", class: "class.eyebrow",
+  dash: "tnav.dash", students: "tnav.students", pupil: "tnav.students", levels: "tnav.levels", payments: "tnav.payments", center: "tnav.center", materials: "tnav.materials", plan: "tnav.plan",
+  quizzes: "tnav.quizzes", quiz: "tnav.quizzes", lessons: "tnav.lessons", lesson: "tnav.lessons", live: "tnav.lessons", exams: "tnav.exams", exam: "tnav.exams", paper: "tnav.exams", pubprofile: "tnav.pubprofile", preq: "tnav.preq", profile: "tnav.profile",
+};
 function render(preserve) {
   const root = $("#app");
   if (!root) return;
@@ -3137,7 +3347,7 @@ function render(preserve) {
   const html = document.documentElement;
   html.lang = S.lang;
   html.dir = (LANGS.find(l => l.code === S.lang) || {}).rtl ? "rtl" : "ltr";
-  document.title = PAGE_TITLE[S.lang] || PAGE_TITLE.az;
+  const tk = TITLE_KEY[S.route]; document.title = tk ? t(tk) + " | EdubbaX" : PAGE_TITLE[S.lang] || PAGE_TITLE.az;
   root.innerHTML = shell();
   if (keep) {
     for (const [id, v] of Object.entries(keep.vals)) {
@@ -3163,7 +3373,7 @@ function shell() {
     else body = teacherLayout();
   } else {
     body = ({
-      home: homeView, about: homeView, login: () => loginView(false), signup: signupView,
+      home: homeView, about: homeView, login: () => loginView(false), signup: signupView, reset: resetView, newpass: newPassView,
       join: joinView, student: studentPortalView, slive: studentLiveView, sexam: studentExamView, report: reportView, class: classReportView,
     }[r] || homeView)();
   }
@@ -3188,7 +3398,7 @@ function topbar() {
     <div class="tools">
       ${langPicker()}
       <button class="icon-btn" data-action="theme" aria-label="${tx("common.theme")}" title="${tx("common.theme")}">${I(isDark() ? "sun" : "moon")}</button>
-      <button class="icon-btn only-sm" data-action="menu" aria-label="Menu">${I(S.ui.menu ? "x" : "menu")}</button>
+      <button class="icon-btn only-sm" data-action="menu" aria-label="Menu" aria-expanded="${S.ui.menu ? "true" : "false"}">${I(S.ui.menu ? "x" : "menu")}</button>
     </div>
   </div></header>`;
 }
@@ -3205,8 +3415,7 @@ function footer() {
   </div><div class="wrap foot-base"><span>© 2026 EdubbaX</span><span class="mode-chip ${api.mode}">${api.mode === "local" ? tx("mode.local") : tx("mode.cloud")}</span></div></footer>`;
 }
 function isDark() {
-  if (S.theme) return S.theme === "dark";
-  return !(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+  return S.theme !== "light"; // dark is the brand default on every page; light is a saved choice
 }
 
 /* ---------- reusable pieces ---------- */
@@ -3226,7 +3435,8 @@ function kpi(label, value, sub, icon) { return `<div class="kpi"><div class="kpi
 function empty(icon, title, text, action) { return `<div class="empty">${I(icon, "big")}<h3>${title}</h3><p>${text}</p>${action || ""}</div>`; }
 function confirmBtn(key, action, attrs, label, cls = "btn ghost sm danger") {
   if (S.ui.confirm === key) return `<span class="confirm"><span>${tx("common.sure")}</span><button class="btn sm danger-solid" data-action="${action}" ${attrs}>${tx("common.yes")}</button><button class="btn sm ghost" data-action="cancel-confirm">${tx("common.no")}</button></span>`;
-  return `<button class="${cls}" data-action="ask-confirm" data-key="${esc(key)}">${label}</button>`;
+  const name = /<\/svg>$/.test(label) ? ` aria-label="${tx("common.delete")}" title="${tx("common.delete")}"` : "";
+  return `<button class="${cls}" data-action="ask-confirm" data-key="${esc(key)}"${name}>${label}</button>`;
 }
 function codeChip(code, big) { return `<button class="code-chip ${big ? "big" : ""}" data-action="copy" data-text="${esc(code)}" title="${tx("common.copy")}"><span>${esc(code)}</span>${I("copy")}</button>`; }
 function avatar(name, cls = "") { return `<span class="av ${cls}">${esc(initials(name))}</span>`; }
@@ -3347,6 +3557,7 @@ function loginView(fromGuard) {
       <form id="login-form" class="form" novalidate>
         <label class="fld"><span>${tx("auth.email")}</span><input id="login-email" type="email" autocomplete="email" required></label>
         <label class="fld"><span>${tx("auth.password")}</span><input id="login-pass" type="password" autocomplete="current-password" required minlength="6"></label>
+        ${api.mode === "cloud" ? `<a class="forgot" href="#reset">${tx("auth.forgot")}</a>` : ""}
         <p class="form-err" id="login-err" role="alert"></p>
         <button class="btn gold block" type="submit">${tx("auth.loginBtn")}</button>
       </form>
@@ -3355,6 +3566,32 @@ function loginView(fromGuard) {
       <a class="auth-switch" href="#join">${I("id")}${tx("auth.studentSwitch")}</a>
     </div>
   </section>`;
+}
+function resetView() {
+  return `<section class="auth wrap"><div class="auth-card">
+      ${logo("md")}
+      <h1>${tx("auth.resetTitle")}</h1>
+      <p class="muted">${tx("auth.resetLead")}</p>
+      ${S.ui.resetSent ? `<p class="sent-ok" role="status">${tx("auth.resetSent")}</p>` : `<form id="reset-form" class="form" novalidate>
+        <label class="fld"><span>${tx("auth.email")}</span><input id="reset-email" type="email" autocomplete="email" required></label>
+        <p class="form-err" id="reset-err" role="alert"></p>
+        <button class="btn gold block" type="submit">${tx("auth.resetBtn")}</button>
+      </form>`}
+      <p class="auth-alt"><a href="#login">${tx("auth.loginLink")}</a></p>
+    </div></section>`;
+}
+function newPassView() {
+  if (!S.teacher) return S.loading ? loadingView() : loginView(true);
+  return `<section class="auth wrap"><div class="auth-card">
+      ${logo("md")}
+      <h1>${tx("auth.newTitle")}</h1>
+      <p class="muted">${esc(S.teacher.email || "")}</p>
+      <form id="newpass-form" class="form" novalidate>
+        <label class="fld"><span>${tx("auth.newPass")}</span><input id="np-pass" type="password" autocomplete="new-password" required minlength="8"><small>${tx("auth.passHint")}</small></label>
+        <p class="form-err" id="np-err" role="alert"></p>
+        <button class="btn gold block" type="submit">${tx("common.save")}</button>
+      </form>
+    </div></section>`;
 }
 function signupView() {
   return `<section class="auth wrap">
@@ -3366,7 +3603,7 @@ function signupView() {
         <label class="fld"><span>${tx("auth.name")}</span><input id="su-name" autocomplete="name" required maxlength="80"></label>
         <label class="fld"><span>${tx("auth.subject")}</span><input id="su-subject" placeholder="${tx("auth.subjectPh")}" maxlength="60"></label>
         <label class="fld"><span>${tx("auth.email")}</span><input id="su-email" type="email" autocomplete="email" required></label>
-        <label class="fld"><span>${tx("auth.password")}</span><input id="su-pass" type="password" autocomplete="new-password" required minlength="6"><small>${tx("auth.passHint")}</small></label>
+        <label class="fld"><span>${tx("auth.password")}</span><input id="su-pass" type="password" autocomplete="new-password" required minlength="8"><small>${tx("auth.passHint")}</small></label>
         <p class="form-err" id="su-err" role="alert"></p>
         <button class="btn gold block" type="submit">${tx("auth.signupBtn")}</button>
       </form>
@@ -3424,7 +3661,7 @@ function historyTable(rows) {
 function trendChart(rows) {
   const items = rows.slice(-16);
   const W = 640, H = 200, padL = 34, padB = 26, padT = 12, padR = 8;
-  const bw = (W - padL - padR) / Math.max(items.length, 1);
+  const bw = Math.min(72, (W - padL - padR) / Math.max(items.length, 1)); // a few results must not become giant blocks
   const y = v => padT + (H - padT - padB) * (1 - v / 100);
   const grid = [0, 50, 100].map(v => `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" class="g-grid"/><text x="${padL - 6}" y="${y(v) + 4}" class="g-lbl" text-anchor="end">${v}</text>`).join("");
   const bars = items.map((h, i) => {
@@ -3452,9 +3689,9 @@ function teacherLayout() {
       <div class="side-me">${avatar(S.teacher.name, "gold")}<div><b>${esc(S.teacher.name)}</b><span>${esc(S.teacher.subject || S.teacher.email)}</span></div></div>
       <nav class="side-nav" aria-label="Workspace">${items.map(([k, ic, lbl]) => `<a href="#${k}" class="${activeKey === k ? "on" : ""}">${I(ic)}<span>${tx(lbl)}</span>${k === "preq" && S.pp && S.pp.pending ? `<span class="nav-badge">${num(S.pp.pending)}</span>` : ""}</a>`).join("")}</nav>
       ${live ? `<a class="side-live" href="#live-${live.id}"><span class="pill live"><i class="dot"></i>${tx("lesson.live")}</span><b>${esc(live.title)}</b><span>${tx("dash.backToLive")}</span></a>` : ""}
-      <button class="side-out" data-action="signout">${I("logout")}<span>${tx("common.signout")}</span></button>
+      <button class="side-out" data-action="signout" aria-label="${tx("common.signout")}">${I("logout")}<span>${tx("common.signout")}</span></button>
     </aside>
-    <section class="ws-main">${S.data ? view() : loadingView()}</section>
+    <section class="ws-main">${api.mode === "local" ? `<div class="demo-bar">${I("eye")}<span>${tx("demo.bar")}</span><a class="btn gold sm" href="${realUrl("signup")}">${tx("demo.barCta")}</a></div>` : ""}${S.data ? view() : loadingView()}</section>
   </div>`;
 }
 function D() { const d = S.data || { groups: [], students: [], quizzes: [], lessons: [], exams: [], attempts: [], messages: [], presence: {} }; if (!d.materials) d.materials = []; if (!d.payments) d.payments = []; return d; }
@@ -3525,7 +3762,7 @@ function dashView() {
   ];
   const done = steps.filter(s => s[0]).length;
   const recent = d.lessons.filter(l => (l.runs || []).length).sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0)).slice(0, 6);
-  return `${pageHead(tx("dash.hello", { name: esc(S.teacher.name.split(" ")[0]) }), tx("dash.lead"), `<a class="btn gold" href="#lessons" data-action="open-lesson-form">${I("plus")}${tx("lessons.new")}</a>`)}
+  return `${pageHead(tx("dash.hello", { name: S.teacher.name.split(" ")[0] }), tx("dash.lead"), `<a class="btn gold" href="#lessons" data-action="open-lesson-form">${I("plus")}${tx("lessons.new")}</a>`)}
   ${live ? `<a class="live-banner" href="#live-${live.id}"><span class="pill live"><i class="dot"></i>${tx("lesson.live")}</span><div><b>${esc(live.title)}</b><span>${esc(groupName(live.groupId))} · ${tx("live.code")}: <span class="mono">${esc(live.code)}</span></span></div><span class="btn gold sm">${tx("dash.backToLive")}${I("arrow", "flip")}</span></a>` : ""}
   <div class="kpis">
     ${kpi(tx("dash.kStudents"), num(d.students.length), tx("dash.kGroups", { n: num(d.groups.length) }), "users")}
@@ -3695,7 +3932,11 @@ function quizEditorView() {
 function monthKey(d) { const x = d ? new Date(d) : new Date(); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-01`; }
 const AZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
 function monthLabel(k) { if (S.lang === "az") { const d = new Date(k + "T00:00:00"); return AZ_MONTHS[d.getMonth()] + " " + d.getFullYear(); } try { return new Intl.DateTimeFormat(locale(), { month: "long", year: "numeric" }).format(new Date(k + "T00:00:00")); } catch (e) { return k.slice(0, 7); } }
-function money(v, cur) { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur || "AZN", maximumFractionDigits: 2 }).format(Number(v) || 0); } catch (e) { return (Number(v) || 0).toFixed(2) + " " + (cur || "AZN"); } }
+function money(v, cur) {
+  const x = Number(v) || 0, d = Number.isInteger(x) ? 0 : 2;
+  try { return new Intl.NumberFormat(S.lang === "az" ? "tr-TR" : locale(), { minimumFractionDigits: d, maximumFractionDigits: 2 }).format(x) + "\u00a0" + (cur || "AZN"); }
+  catch (e) { return x.toFixed(d) + " " + (cur || "AZN"); }
+}
 function reminderText(s, p) { return t("pay.reminderTpl", { name: s.name, month: monthLabel(p.period), amount: money(p.amount, p.currency), teacher: S.teacher.name }); }
 function paymentsView() {
   const d = D();
@@ -3861,7 +4102,7 @@ function paperPrintView() {
   const perm = examPerm(e, quiz), withNames = S.ui.paperNames !== false;
   const sheet = (s) => `<section class="sheet">
       ${withNames ? `<div class="sheet-cut"><span>${tx("paper.name")}: <b>${esc(s.name)}</b> · ${esc(groupName(e.groupId))}</span><span>✂ ${tx("paper.cutNote")}</span></div>` : ""}
-      <div class="sheet-head"><div><div class="sheet-brand">EdubbaX</div><div><b>${esc(e.title)}</b></div><div class="small">${tx("paper.date")}: ____________</div></div>
+      <div class="sheet-head"><div><div class="sheet-brand">${logo()}</div><div><b>${esc(e.title)}</b></div><div class="small">${tx("paper.date")}: ____________</div></div>
         <div class="sheet-id"><div class="qr" data-qr="EDX|${esc(s.code)}|${esc(e.id.slice(0, 8))}"></div><div class="sheet-code">${esc(s.code)}</div></div></div>
       <p class="small" style="margin:10px 0 0">${tx("paper.rule")}</p>
       <ol class="sheet-q">${quiz.questions.map((q, i) => isOpenQ(q) ? `<li><span class="qn">${i + 1}.</span>${esc(q.text)} <small>(${num(q.points || 1)} ${tx("open.pts")})</small><div class="sheet-box">${tx("open.answerBox")}</div></li>` : `<li><span class="qn">${i + 1}.</span>${esc(q.text)}<div class="bubbles">${perm[i].map((orig, k) => `<span class="bub"><i>${letter(k)}</i>${esc(q.options[orig])}</span>`).join("")}</div></li>`).join("")}</ol>
@@ -3872,7 +4113,7 @@ function paperPrintView() {
 }
 async function fillQr() {
   const els = $$("[data-qr]"); if (!els.length) return;
-  try { await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"); } catch (e) { return; }
+  try { await loadScriptOnce("/assets/vendor/qrcode-1.4.4.js"); } catch (e) { return; }
   els.forEach(el => { if (el.firstChild) return; try { const qr = window.qrcode(0, "M"); qr.addData(el.dataset.qr); qr.make(); el.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) {} });
 }
 function paperPanel(e, quiz, roster, at) {
@@ -4371,6 +4612,7 @@ function profileView() {
     <div class="stack">
       <div class="panel"><h3>${tx("profile.mode")}</h3><p><span class="mode-chip ${api.mode}">${api.mode === "local" ? tx("mode.local") : tx("mode.cloud")}</span></p><p class="small muted">${api.mode === "local" ? tx("profile.localText") : tx("profile.cloudText")}</p>
       ${api.mode === "local" ? confirmBtn("reset", "reset-demo", "", I("refresh") + tx("profile.reset"), "btn ghost sm danger") : ""}</div>
+      <div class="panel"><h3>${tx("exp.title")}</h3><p class="small muted">${tx("exp.text")}</p><button class="btn outline sm" data-action="export-data">${I("copy")}${tx("exp.btn")}</button></div>
       <div class="panel"><h3>${tx("common.language")}</h3>${langPicker("block")}</div>
       <button class="btn outline" data-action="signout">${I("logout")}${tx("common.signout")}</button>
     </div>
@@ -4675,7 +4917,7 @@ function studentExamView() {
    ========================================================================= */
 function centerErr(e) { const c = e && e.code; return t({ bad_code: "center.errCode", already_member: "center.errAlready", no_seats: "center.errSeats", last_admin: "center.errLastAdmin", not_admin: "center.errAdmin" }[c] || "err.generic"); }
 function errText(e) {
-  const map = { email_taken: "err.emailTaken", bad_credentials: "err.badCredentials", confirm_email: "err.confirmEmail", email_rate: "err.emailRate", closed: "err.closed", already: "err.already", bad_code: "err.badCode", not_found: "common.notFound", demo_only: "err.demoOnly", not_signed_in: "auth.guard" };
+  const map = { email_taken: "err.emailTaken", bad_credentials: "err.badCredentials", confirm_email: "err.confirmEmail", email_rate: "err.emailRate", rate: "ai.rate", same_pass: "auth.samePass", closed: "err.closed", already: "err.already", bad_code: "err.badCode", not_found: "common.notFound", demo_only: "err.demoOnly", not_signed_in: "auth.guard" };
   return t(map[e && e.code] || "err.generic");
 }
 function setErr(id, msg) { const el = document.getElementById(id); if (el) { el.textContent = msg || ""; el.classList.toggle("show", !!msg); } }
@@ -4696,7 +4938,8 @@ document.addEventListener("click", async (ev) => {
       case "ask-confirm": S.ui.confirm = el.dataset.key; render(true); break;
       case "cancel-confirm": S.ui.confirm = null; render(true); break;
       case "demo": await startDemo(el); break;
-      case "signout": await api.signOut(); S.teacher = null; S.data = null; go("home"); break;
+      case "export-data": await exportData(el); break;
+      case "signout": await api.signOut(); if (DEMO) { location.href = realUrl(); return; } S.teacher = null; S.data = null; go("home"); break;
       case "student-continue": go("student"); break;
       case "student-logout": S.student = { code: null, portal: null, live: null, exam: null }; storeSet("edubbax.student", null); go("join"); break;
 
@@ -4849,12 +5092,28 @@ document.addEventListener("submit", async (ev) => {
         try { S.teacher = await api.signIn(email, pass); S.data = await api.loadAll(); go("dash"); } catch (e) { setErr("login-err", errText(e)); } finally { busy(btn, false); }
         break;
       }
+      case "reset-form": {
+        setErr("reset-err");
+        const email = $("#reset-email").value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setErr("reset-err", t("err.email"));
+        busy(btn, true);
+        try { await api.requestPasswordReset(email); S.ui.resetSent = true; render(); } catch (e) { setErr("reset-err", errText(e)); } finally { busy(btn, false); }
+        break;
+      }
+      case "newpass-form": {
+        setErr("np-err");
+        const pass = $("#np-pass").value;
+        if (pass.length < 8) return setErr("np-err", t("auth.passHint"));
+        busy(btn, true);
+        try { await api.setPassword(pass); S.data = await api.loadAll(); toast(t("auth.newDone")); go("dash"); } catch (e) { setErr("np-err", errText(e)); } finally { busy(btn, false); }
+        break;
+      }
       case "signup-form": {
         setErr("su-err");
         const name = $("#su-name").value.trim(), subject = $("#su-subject").value.trim(), email = $("#su-email").value.trim(), pass = $("#su-pass").value;
         if (!name || !email) return setErr("su-err", t("err.fillAll"));
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setErr("su-err", t("err.email"));
-        if (pass.length < 6) return setErr("su-err", t("auth.passHint"));
+        if (pass.length < 8) return setErr("su-err", t("auth.passHint"));
         busy(btn, true);
         try { S.teacher = await api.signUp({ name, email, password: pass, subject }); S.data = await api.loadAll(); toast(t("toast.welcome", { name })); go("students"); } catch (e) { setErr("su-err", errText(e)); } finally { busy(btn, false); }
         break;
@@ -4992,9 +5251,34 @@ function cleanQuestions(qs) {
   });
 }
 
+/* ---------------- data export (promised in the terms: a teacher can take the data out at any time) ---------------- */
+function csv(rows) { // Excel: UTF-8 mark, semicolons; a leading ' stops names from running as formulas
+  const cell = v => { let x = v == null ? "" : String(v); if (typeof v !== "number" && /^[=+\-@\t\r]/.test(x)) x = "'" + x; return /[";\n\r]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  return "\ufeff" + rows.map(r => r.map(cell).join(";")).join("\r\n");
+}
+async function exportData(btn) {
+  busy(btn, true);
+  try {
+    const d = D(), day = ms => ms ? new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 16).replace("T", " ") : "";
+    const stu = new Map(d.students.map(x => [x.id, x]));
+    await loadScriptOnce("/assets/vendor/jszip-3.10.1.js");
+    const zip = new window.JSZip();
+    zip.file("students.csv", csv([[t("common.name"), t("students.id"), t("common.group"), t("students.avg") + " %"], ...d.students.map(x => [x.name, x.code, groupName(x.groupId), studentAvg(x.id)])]));
+    zip.file("results.csv", csv([[t("common.name"), t("students.id"), t("common.group"), t("common.date"), t("common.type"), t("common.title"), t("report.correct"), t("report.total"), t("common.result") + " %"],
+      ...d.attempts.slice().sort((a, b) => a.at - b.at).map(a => { const x = stu.get(a.studentId) || {}, src = a.kind === "exam" ? d.exams.find(e => e.id === a.examId) : d.lessons.find(l => l.id === a.lessonId);
+        return [x.name, x.code, groupName(x.groupId), day(a.at), t(a.kind === "exam" ? "common.exam" : "common.lessonCheck"), src ? src.title : "", a.correctCount, a.total, a.score]; })]));
+    zip.file("payments.csv", csv([[t("common.name"), t("students.id"), t("pay.month"), t("pay.amount"), "", t("pay.status"), t("pay.note")], ...d.payments.map(p => { const x = stu.get(p.studentId) || {}; return [x.name, x.code, String(p.period).slice(0, 7), Number(p.amount) || 0, p.currency, t(p.status === "paid" ? "pay.paid" : "pay.due"), p.note || ""]; })]));
+    zip.file("quizzes.json", JSON.stringify(d.quizzes.map(q => ({ title: q.title, topic: q.topic, difficulty: q.difficulty, questions: q.questions })), null, 2));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(await zip.generateAsync({ type: "blob" }));
+    a.download = "edubbax-" + new Date().toISOString().slice(0, 10) + ".zip"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast(t("exp.done"));
+  } catch (e) { console.error(e); toast(errText(e), "warn"); }
+  busy(btn, false);
+}
+
 /* ---------------- demo ---------------- */
 async function startDemo(btn) {
-  if (api.mode !== "local") { go("login"); return; }
+  if (api.mode !== "local") { location.href = `/?demo=1&lang=${S.lang}#dash`; return; }
   busy(btn, true);
   S.teacher = await api.seedDemo(demoPack());
   S.data = await api.loadAll();
@@ -5123,7 +5407,7 @@ function tick() {
 }
 
 /* ---------------- whiteboard ---------------- */
-const PEN = { ink: null, gold: "#D9A92B", red: "#E0564F", green: "#3FB27F" };
+const PEN = { ink: null, gold: "#D4AF37", red: "#E0564F", green: "#3FB27F" };
 function penColor(c) { return c === "ink" || !c ? getComputedStyle(document.documentElement).getPropertyValue("--chalk").trim() || "#F3EFE4" : PEN[c]; }
 function drawBoard(canvas, board) {
   const rect = canvas.getBoundingClientRect();
@@ -5150,7 +5434,22 @@ function afterRender() {
     if (cv.dataset.board === "teacher" && !cv._wired) wireBoard(cv);
   });
   if (S.route === "paper") fillQr();
+  bannerSlot();
   const ji = $("#join-code"); if (ji && S.route === "join" && !ji.value && document.activeElement === document.body) ji.focus({ preventScroll: true });
+}
+/* MilliNet banner. It is third-party code, so it runs in a sandboxed frame that cannot read sign-in data, and only on the public home page. */
+let bannerFrame = null;
+function bannerSlot() {
+  const slot = document.getElementById("mn-slot"); if (!slot) return;
+  const show = !DEMO && !S.teacher && !S.loading && S.route === "home";
+  slot.hidden = !show;
+  if (!show || bannerFrame) return;
+  bannerFrame = document.createElement("iframe");
+  bannerFrame.title = "MilliNet"; bannerFrame.loading = "lazy"; bannerFrame.src = "/millinet.html";
+  bannerFrame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox");
+  bannerFrame.style.cssText = "display:block;width:100%;height:1px;border:0";
+  window.addEventListener("message", e => { if (e.source === bannerFrame.contentWindow && e.data && e.data.mn >= 0) bannerFrame.style.height = Math.min(300, Math.max(1, Math.round(e.data.mn))) + "px"; });
+  slot.appendChild(bannerFrame);
 }
 function wireBoard(cv) {
   cv._wired = true;
@@ -5197,7 +5496,7 @@ function xmlText(xml) {
     .replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
 }
 async function zipText(f, pats) {
-  await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");
+  await loadScriptOnce("/assets/vendor/jszip-3.10.1.js");
   const zip = await window.JSZip.loadAsync(await readAs(f, "readAsArrayBuffer"));
   const names = Object.keys(zip.files).filter(n => pats.some(p => p.test(n)))
     .sort((a, b) => (parseInt((a.match(/\d+/) || [0])[0], 10) - parseInt((b.match(/\d+/) || [0])[0], 10)) || a.localeCompare(b));
@@ -5342,8 +5641,8 @@ function setLang(code) {
   render(true);
 }
 function applyTheme() {
-  if (S.theme) document.documentElement.setAttribute("data-theme", S.theme);
-  else document.documentElement.removeAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", isDark() ? "dark" : "light");
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0D0C0A" : "#F6F5F1";
 }
 
 /* ---------------- boot ---------------- */
@@ -6067,13 +6366,21 @@ async function boot() {
   S.theme = storeGet("edubbax.theme", null);
   applyTheme();
   S.student.code = storeGet("edubbax.student", null);
-  const cloud = CFG.supabaseUrl && CFG.supabaseKey && window.supabase;
+  const cloud = !DEMO && CFG.supabaseUrl && CFG.supabaseKey && window.supabase;
+  const authHash = location.hash; // e-mail links: #access_token=…&type=recovery | #error=…
   api = cloud ? new SupabaseBackend(CFG) : new LocalBackend();
   S.loading = true;
   window.addEventListener("hashchange", onRoute);
   onRoute();
-  try { S.teacher = await api.session(); if (S.teacher) S.data = await api.loadAll(); } catch (e) { console.error(e); }
+  try {
+    if (DEMO && !(await api.session())) await api.seedDemo(demoPack());
+    S.teacher = await api.session(); if (S.teacher) S.data = await api.loadAll();
+  } catch (e) { console.error(e); }
   S.loading = false;
+  if (DEMO && !location.hash) go("dash");
+  else if (cloud && /[#&]type=recovery/.test(authHash) && S.teacher) go("newpass");
+  else if (cloud && /[#&]type=(signup|magiclink)/.test(authHash) && S.teacher) go("dash");
+  else if (cloud && /[#&]error(_code)?=/.test(authHash)) { go("reset"); toast(t("auth.linkExpired"), "warn"); }
   render(true);
   api.onChange(() => refresh());
   setInterval(tick, 1000);
@@ -6104,7 +6411,5 @@ async function boot() {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
 </script>
-<!--MilliNet -->
-<script type="text/javascript" src="https://millinet.az/banner.js?id=836"></script>
 </body>
 </html>

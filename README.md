@@ -78,8 +78,8 @@ This repository is part of the ongoing development of EdubbaX. Features, archite
 
 Static pages share one header, footer and SEO block. After editing page text or `tools/build.py`:
 
-1. `python3 tools/build.py` — writes the head tags (title, description, canonical, hreflang, Open Graph, JSON-LD), the shared header/footer, `sitemap.xml` and `robots.txt`.
-2. Serve the folder with clean URLs on `localhost:8766` and run `node tools/bake.js` — pre-renders the Azerbaijani text into the HTML so search engines see it without JavaScript.
+1. `python3 tools/build.py` writes the head tags (title, description, canonical, hreflang, Open Graph, JSON-LD), the shared header/footer, `sitemap.xml` and `robots.txt`.
+2. Serve the folder with clean URLs on `localhost:8766` and run `node tools/bake.js`, always last. It pre-renders the default-language text into the HTML so search engines see it without JavaScript.
 
 When the site moves to its own domain, change `SITE` in `tools/build.py` and in `assets/i18n.js`, then repeat both steps.
 
@@ -95,3 +95,21 @@ When the site moves to its own domain, change `SITE` in `tools/build.py` and in 
 - Notifications: DB triggers queue events in `private.notify_queue` and wake the Supabase function `notify` (pg_net); a daily cron sends expiry reminders.
   Secrets to set in Supabase → Edge Functions → Secrets: `TELEGRAM_BOT_TOKEN` (from @BotFather), `RESEND_API_KEY` (resend.com), optional `EMAIL_FROM`.
   Then press "Qurulumu yoxla" in the app (Profil istəkləri). Function sources: `supabase/functions/notify`, `supabase/functions/telegram-bot`.
+
+## Brand
+- Master wordmark: gold `edubba` `#D4AF37`, white `X`, star `#4A4645` on `#121212`. Vector paths live in `tools/logo-paths.json`; `tools/build.py`, `index.html` (`logo()`) and `lib/profile-render.js` use the same paths.
+- On screens the star is lighter (`#8E8878`) so it stays visible at header size. On light backgrounds: gold `#A67C0A`, X `#121212`.
+- App icon and favicon: white X with a gold star on `#121212`.
+- The dark theme is the default everywhere; the sun/moon button in the app saves a light theme.
+
+## Demo
+`/?demo=1` runs the full app on sample data in the visitor's browser, with no account and no server writes. All "Demo" links point there.
+
+## Tracking where applicants come from
+Add `?src=` to pilot links, e.g. `/waitlist?src=instagram-az`. The value is saved in `waitlist.source`.
+
+## Security notes
+- `vercel.json` sends a Content-Security-Policy. New external scripts will not load until they are added there.
+- Libraries are self-hosted in `assets/vendor/` with the version in the file name.
+- The MilliNet banner runs in a sandboxed frame (`millinet.html`), only on the public home page.
+- `supabase/migrations/20261225_chat_rate_limit_and_indexes.sql` is written but not applied yet.

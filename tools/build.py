@@ -8,8 +8,15 @@ import json, re, pathlib
 SITE = 'https://edubbax.vercel.app'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OG = SITE + '/assets/og-image.png'
-UPDATED = '2026-11-15'
+UPDATED = '2026-12-25'
 PHONE = '+994558217575'
+OG_EN = SITE + '/assets/og-investors.png'
+
+# Official wordmark (traced from the master logo file). Same paths live in assets/logo.svg and in logo() inside index.html.
+LOGO_PATHS = json.loads((ROOT / 'tools/logo-paths.json').read_text())
+LOGO_SYMBOL = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="edx-logo" viewBox="0 0 295.4 95.4">'
+               f'<path fill="var(--lg-e)" d="{LOGO_PATHS["e"]}"/><path fill="var(--lg-x)" d="{LOGO_PATHS["x"]}"/><path fill="var(--lg-s)" d="{LOGO_PATHS["s"]}"/></symbol></svg>\n')
+LOGO = '<svg class="lgo" viewBox="0 0 295.4 95.4" aria-hidden="true"><use href="#edx-logo"/></svg>'
 
 ORG = {
     "@type": "Organization", "@id": SITE + "/#org", "name": "EdubbaX", "url": SITE + "/",
@@ -54,11 +61,11 @@ PAGES = {
         title='İstifadə şərtləri | EdubbaX',
         desc='EdubbaX istifadə şərtləri: pilot mərhələsi, hesablar, məlumatların sahibliyi, ödəniş qaydası, müqavilənin dayandırılması və məsuliyyət.',
         ld=[crumbs(('EdubbaX', '/'), ('İstifadə şərtləri', '/terms'))]),
-    'waitlist.html': dict(path='/waitlist', langs=['az', 'tr', 'en'], og_type='website',
+    'waitlist.html': dict(path='/waitlist', page='waitlist', langs=['az', 'tr', 'en'], og_type='website',
         title='Pilot üçün müraciət | EdubbaX',
         desc='EdubbaX pilotuna qoşulun: müəllim, valideyn və ya tədris mərkəzi kimi müraciət edin, 24 saat ərzində sizinlə əlaqə saxlayaq.',
         ld=[crumbs(('EdubbaX', '/'), ('Pilot müraciəti', '/waitlist'))]),
-    'investors.html': dict(path='/investors', langs=['en', 'az', 'tr'], og_type='profile',
+    'investors.html': dict(path='/investors', page='investors', og=OG_EN, langs=['en', 'az', 'tr'], og_type='profile',
         title='EdubbaX for investors — founder Omar Heydar | Pre-seed',
         desc='EdubbaX for investors: founder and CEO Omar Heydar, live validation numbers from teachers and parents, and direct contacts.',
         ld=[crumbs(('EdubbaX', '/'), ('Investors', '/investors'))]),
@@ -94,14 +101,14 @@ def seo_block(c, s):
             '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">', '<link rel="manifest" href="/site.webmanifest">',
             f'<meta property="og:type" content="{c["og_type"]}">', '<meta property="og:site_name" content="EdubbaX">',
             f'<meta property="og:title" content="{esc(t)}">', f'<meta property="og:description" content="{esc(d)}">',
-            f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{OG}">',
+            f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{c.get("og", OG)}">',
             '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
             '<meta property="og:image:alt" content="EdubbaX — Making Learning Measurable">',
             f'<meta property="og:locale" content="{loc.get(default, "az_AZ")}">']
     for l in c['langs'][1:]:
         out.append(f'<meta property="og:locale:alternate" content="{loc[l]}">')
     out += ['<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{esc(t)}">',
-            f'<meta name="twitter:description" content="{esc(d)}">', f'<meta name="twitter:image" content="{OG}">']
+            f'<meta name="twitter:description" content="{esc(d)}">', f'<meta name="twitter:image" content="{c.get("og", OG)}">']
     if not c.get('noindex'):
         graph = [ORG] + c['ld']
         if c.get('faq'):
@@ -124,13 +131,13 @@ def faq_ld(s):
 
 ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 LANGS = '<div class="lang" role="group" aria-label="Language / Dil"><button type="button" data-l="az" lang="az">AZ</button><button type="button" data-l="tr" lang="tr">TR</button><button type="button" data-l="en" lang="en">EN</button></div>'
-LINKS = [('courses', '/courses', 'nCourses'), ('sample', '/sample-report', 'nSample'), ('demo', '/', 'nDemo'), ('investors', '/investors', 'nInv')]
+LINKS = [('courses', '/courses', 'nCourses'), ('sample', '/sample-report', 'nSample'), ('demo', '/?demo=1', 'nDemo'), ('investors', '/investors', 'nInv')]
 
 def header():
     links = ''.join(f'<a class="nav-a" data-page-link="{k}" data-l="{u}" href="{u}" data-t="{t}"></a>' for k, u, t in LINKS)
-    return ('<!-- hdr:start -->\n<a class="skip" href="#main" data-t="skip"></a>\n'
+    return ('<!-- hdr:start -->\n' + LOGO_SYMBOL + '<a class="skip" href="#main" data-t="skip"></a>\n'
             '<header class="hdr"><div class="hdr-in">\n'
-            '  <a class="logo" data-l="/" href="/" aria-label="EdubbaX">edubba<b>X</b></a>\n'
+            f'  <a class="logo" data-l="/" href="/" aria-label="EdubbaX">{LOGO}</a>\n'
             f'  <nav class="nav" data-ta="navLabel">{links}</nav>\n  {LANGS}\n'
             '  <a class="btn gold hide-m" data-l="/waitlist" href="/waitlist" data-t="ctaShort"></a>\n'
             f'  <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" data-ta="menu">{ICON_MENU}</button>\n'
@@ -138,10 +145,10 @@ def header():
             f'<div class="mnav" id="mnav">{links}{LANGS}<a class="btn gold" data-l="/waitlist" href="/waitlist" data-t="ctaPilot"></a></div>\n<!-- hdr:end -->\n')
 
 def footer():
-    L = [('/courses', 'nCourses'), ('/sample-report', 'nSample'), ('/', 'nDemo'), ('/waitlist', 'nWait'), ('/investors', 'nInv'), ('/privacy', 'nPrivacy'), ('/terms', 'nTerms')]
+    L = [('/courses', 'nCourses'), ('/sample-report', 'nSample'), ('/?demo=1', 'nDemo'), ('/waitlist', 'nWait'), ('/investors', 'nInv'), ('/privacy', 'nPrivacy'), ('/terms', 'nTerms')]
     links = ''.join(f'<a data-l="{u}" href="{u}" data-t="{t}"></a>' for u, t in L)
     return ('<!-- ftr:start -->\n<div class="wrap ftw"><footer class="foot">\n'
-            '  <div><a class="logo" data-l="/" href="/" aria-label="EdubbaX">edubba<b>X</b></a><p class="ftag">Making Learning Measurable · © 2026 EdubbaX</p>'
+            f'  <div><a class="logo" data-l="/" href="/" aria-label="EdubbaX">{LOGO}</a><p class="ftag">Making Learning Measurable · © 2026 EdubbaX</p>'
             f'<p class="ftag"><a href="tel:{PHONE}">+994 55 821 75 75</a> · <a href="https://linktr.ee/edubbax" target="_blank" rel="noopener">linktr.ee/edubbax</a></p></div>\n'
             f'  <nav data-ta="footLabel">{links}</nav>\n</footer></div>\n<!-- ftr:end -->\n')
 
@@ -170,7 +177,7 @@ def process(f, c):
         if 'family=Cormorant+Garamond:wght@600;700&' not in s:
             s = s.replace('<link rel="stylesheet" href="assets/site.css">', FONTS + '<link rel="stylesheet" href="/assets/site.css">')
         s = s.replace('href="assets/site.css"', 'href="/assets/site.css"').replace('src="assets/i18n.js"', 'src="/assets/i18n.js"')
-        s = re.sub(r'<body[^>]*>', f'<body data-page="{c["page"]}"' + (' class="has-mcta"' if f == 'courses.html' else '') + '>', s, count=1)
+        s = re.sub(r'<body[^>]*>', f'<body data-page="{c["page"]}"' + (f' data-def="{c["langs"][0]}"' if c['langs'] and c['langs'][0] != 'az' else '') + (' class="has-mcta"' if f == 'courses.html' else '') + '>', s, count=1)
         if '<!-- hdr:start -->' in s:
             s = re.sub(r'<!-- hdr:start -->.*?<!-- hdr:end -->\n', lambda m: header(), s, flags=re.S)
             s = re.sub(r'<!-- ftr:start -->.*?<!-- ftr:end -->\n', lambda m: footer(), s, flags=re.S)
